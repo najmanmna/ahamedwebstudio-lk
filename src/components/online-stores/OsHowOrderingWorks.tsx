@@ -135,10 +135,9 @@ export default function OsHowOrderingWorks() {
         }
 
         .os-flow-name {
-          font-family: var(--font-mono);
+          font-family: var(--font-sans);
           font-size: 13px;
-          letter-spacing: 0.12em;
-          text-transform: uppercase;
+          letter-spacing: 0.01em;
           font-weight: 600;
           margin-bottom: 32px;
           padding-bottom: 16px;
@@ -180,8 +179,8 @@ export default function OsHowOrderingWorks() {
           display: flex;
           align-items: center;
           justify-content: center;
-          font-family: var(--font-mono);
-          font-size: 11px;
+          font-family: var(--font-sans);
+          font-size: 13px;
           font-weight: 600;
           background: #FAFAFA;
           z-index: 2;

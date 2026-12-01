@@ -115,11 +115,10 @@ export default function OsHero() {
 
         /* --- Typography & Content --- */
         .os-eyebrow {
-          font-family: var(--font-mono);
-          font-size: 12px;
-          letter-spacing: 0.16em;
+          font-family: var(--font-sans);
+          font-size: 14px;
+          letter-spacing: 0.01em;
           color: #6B6B68;
-          text-transform: uppercase;
           margin-bottom: 20px;
           opacity: 0;
           transition: opacity 0.5s ease;
@@ -170,10 +169,9 @@ export default function OsHero() {
           gap: 9px;
           padding: 15px 28px;
           border-radius: 8px;
-          font-family: var(--font-mono);
+          font-family: var(--font-sans);
           font-size: 13px;
-          letter-spacing: 0.1em;
-          text-transform: uppercase;
+          letter-spacing: 0.01em;
           text-decoration: none;
           font-weight: 500;
           transition: all 0.2s ease;

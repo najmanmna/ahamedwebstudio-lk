@@ -70,6 +70,42 @@ const PROJECTS: Project[] = [
     metric: { label: "Stores", value: "3x" },
     screenshot: "/work/ambrins.webp",
   },
+  {
+    id: "05",
+    name: "The North Collective",
+    category: "E-Commerce",
+    location: "Sri Lanka",
+    description: "A curated online store bringing globally trusted brands to Sri Lankan homes, with pre-orders and custom orders built in.",
+    tags: ["Online Store", "Pre-Orders", "Custom Orders"],
+    palette: { bg: "#FBF3EA", accent: "#8F6A36", light: "#F2E1CC", dark: "#4A3A22" },
+    url: "https://northcollectivestore.com",
+    metric: { label: "Sourced from", value: "Canada" },
+    screenshot: "/work/north-collective.webp",
+  },
+  {
+    id: "06",
+    name: "Ignite The Soul",
+    category: "Brand Website",
+    location: "Qatar",
+    description: "A calm, premium site for a women's wellness brand, covering coaching, retreats, workshops and community.",
+    tags: ["Wellness", "Brand Design", "Coaching"],
+    palette: { bg: "#EEF2EE", accent: "#5F7261", light: "#DCE5DC", dark: "#34493A" },
+    url: "https://www.ignitethesoulwellness.com",
+    metric: { label: "Serving", value: "Qatar" },
+    screenshot: "/work/ignite-the-soul.webp",
+  },
+  {
+    id: "07",
+    name: "Ceylearn Academy",
+    category: "Education Website",
+    location: "Sri Lanka",
+    description: "An academy site for online courses in technology, design and creative arts, built to turn visitors into enquiries.",
+    tags: ["Education", "Courses", "Enquiries"],
+    palette: { bg: "#FFF6EB", accent: "#C96F00", light: "#FFE3C2", dark: "#0B0B3B" },
+    url: "https://ceylearnacademy.com",
+    metric: { label: "Learning", value: "Online" },
+    screenshot: "/work/ceylearn-academy.webp",
+  },
 ];
 
 // ─── IPHONE SCREEN ────────────────────────────────────────────────────────────
@@ -102,7 +138,7 @@ function IPhoneScreen({ project }: { project: Project }) {
         display: "flex", alignItems: "center", justifyContent: "space-between",
         paddingInline: "14px 10px",
       }}>
-        <span style={{ fontFamily: "var(--font-mono)", fontSize: 9, fontWeight: 600, color: palette.dark, letterSpacing: "0.02em" }}>9:41</span>
+        <span style={{ fontFamily: "var(--font-sans)", fontSize: 11, fontWeight: 600, color: palette.dark, letterSpacing: "0.01em" }}>9:41</span>
         {/* Signal + WiFi + Battery */}
         <div style={{ display: "flex", alignItems: "center", gap: 4 }}>
           {/* Cellular bars */}
@@ -180,7 +216,7 @@ function IPhoneScreen({ project }: { project: Project }) {
           <span style={{ fontFamily: "var(--font-display)", fontSize: 40, fontWeight: 700, color: palette.accent, opacity: 0.35 }}>
             {project.name[0]}
           </span>
-          <span style={{ fontFamily: "var(--font-mono)", fontSize: 8, letterSpacing: "0.15em", color: palette.accent, opacity: 0.35, textTransform: "uppercase" }}>
+          <span style={{ fontFamily: "var(--font-sans)", fontSize: 10, letterSpacing: "0.01em", color: palette.accent, opacity: 0.35, }}>
             {project.name}
           </span>
         </div>
@@ -386,8 +422,8 @@ export default function Work() {
             {/* Top-left counter */}
             <div style={{
               position: "absolute", top: 18, left: 20,
-              fontFamily: "var(--font-mono)",
-              fontSize: 9, letterSpacing: "0.2em",
+              fontFamily: "var(--font-sans)",
+              fontSize: 11, letterSpacing: "0.01em",
               color: project.palette.accent, opacity: 0.5,
               transition: "color 0.4s",
             }}>
@@ -408,9 +444,9 @@ export default function Work() {
             }}>
               <div style={{ width: 6, height: 6, borderRadius: "50%", background: project.palette.accent, transition: "background 0.4s" }} />
               <span style={{
-                fontFamily: "var(--font-mono)",
-                fontSize: 8, letterSpacing: "0.16em",
-                color: project.palette.dark, textTransform: "uppercase",
+                fontFamily: "var(--font-sans)",
+                fontSize: 10, letterSpacing: "0.01em",
+                color: project.palette.dark,
                 transition: "color 0.4s",
               }}>{project.category}</span>
             </div>
@@ -429,7 +465,7 @@ export default function Work() {
               <span style={{ fontFamily: "var(--font-display)", fontSize: 22, fontWeight: 700, color: project.palette.accent, lineHeight: 1 }}>
                 {project.metric.value}
               </span>
-              <span style={{ fontFamily: "var(--font-mono)", fontSize: 8, letterSpacing: "0.1em", color: "#6B6B68", marginTop: 2 }}>
+              <span style={{ fontFamily: "var(--font-sans)", fontSize: 10, letterSpacing: "0.01em", color: "#6B6B68", marginTop: 2 }}>
                 {project.metric.label}
               </span>
             </div>
@@ -448,9 +484,9 @@ export default function Work() {
               transition: "opacity 0.28s ease, transform 0.28s ease",
             }}>
               <p style={{
-                fontFamily: "var(--font-mono)",
-                fontSize: 9, letterSpacing: "0.2em",
-                color: "#6B6B68", textTransform: "uppercase",
+                fontFamily: "var(--font-sans)",
+                fontSize: 11, letterSpacing: "0.01em",
+                color: "#6B6B68",
                 marginBottom: 8,
               }}>{project.location}</p>
 
@@ -468,10 +504,9 @@ export default function Work() {
                     padding: "3px 10px",
                     border: `1px solid ${project.palette.accent}44`,
                     borderRadius: 999,
-                    fontFamily: "var(--font-mono)",
-                    fontSize: 8, letterSpacing: "0.14em",
+                    fontFamily: "var(--font-sans)",
+                    fontSize: 12, letterSpacing: "0.01em",
                     color: project.palette.accent,
-                    textTransform: "uppercase",
                     background: `${project.palette.accent}0D`,
                   }}>{t}</span>
                 ))}
@@ -495,8 +530,8 @@ export default function Work() {
                         padding: "11px 16px",
                         background: project.palette.accent,
                         borderRadius: 6,
-                        fontFamily: "var(--font-mono)",
-                        fontSize: 11, letterSpacing: "0.08em",
+                        fontFamily: "var(--font-sans)",
+                        fontSize: 13, letterSpacing: "0.01em",
                         color: "#fff", textDecoration: "none", fontWeight: 500,
                         transition: "opacity 0.2s, transform 0.2s",
                       }}
@@ -514,8 +549,8 @@ export default function Work() {
                       padding: "13px 22px",
                       background: project.palette.accent,
                       borderRadius: 6,
-                      fontFamily: "var(--font-mono)",
-                      fontSize: 12, letterSpacing: "0.1em",
+                      fontFamily: "var(--font-sans)",
+                      fontSize: 14, letterSpacing: "0.01em",
                       color: "#fff", textDecoration: "none", fontWeight: 500,
                       boxShadow: `0 6px 20px ${project.palette.accent}40`,
                       transition: "opacity 0.2s, transform 0.2s",
@@ -528,8 +563,8 @@ export default function Work() {
                   </a>
                 ) : (
                   <span style={{
-                    fontFamily: "var(--font-mono)",
-                    fontSize: 10, letterSpacing: "0.12em",
+                    fontFamily: "var(--font-sans)",
+                    fontSize: 12, letterSpacing: "0.01em",
                     color: "#C5C3BD",
                   }}>Private project</span>
                 )}
@@ -548,9 +583,8 @@ export default function Work() {
                       all: "unset", cursor: "pointer",
                       padding: "5px 10px",
                       borderRadius: 4,
-                      fontFamily: "var(--font-mono)",
-                      fontSize: 8, letterSpacing: "0.14em",
-                      textTransform: "uppercase",
+                      fontFamily: "var(--font-sans)",
+                      fontSize: 11, letterSpacing: "0.01em",
                       background: i === active ? p.palette.accent : "transparent",
                       color: i === active ? "#fff" : "#6B6B68",
                       border: `1px solid ${i === active ? p.palette.accent : "#E5E3DD"}`,
@@ -580,7 +614,7 @@ export default function Work() {
             href="https://wa.me/94717411188?text=Hi%20Najman%2C%20I%20saw%20your%20work%20and%20I%27d%20like%20to%20discuss%20a%20website."
             target="_blank" rel="noopener noreferrer"
             className="btn-primary btn-wa"
-            style={{ padding: "11px 22px", fontSize: 10, letterSpacing: "0.12em" }}
+            style={{ padding: "11px 22px", fontSize: 13, letterSpacing: "0.01em" }}
           >
             <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
               <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>

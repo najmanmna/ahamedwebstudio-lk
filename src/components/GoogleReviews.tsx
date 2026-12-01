@@ -112,7 +112,7 @@ function ReviewCard({ review, index, entered }: { review: typeof REVIEWS[number]
             color: "#1C1C1A", lineHeight: 1.3,
           }}>{review.name}</p>
           <p style={{
-            fontFamily: "var(--font-mono)", fontSize: 10.5, letterSpacing: "0.04em",
+            fontFamily: "var(--font-sans)", fontSize: 12.5, letterSpacing: "0.01em",
             color: "#6B6B68",
           }}>{review.role}</p>
         </div>
@@ -182,7 +182,7 @@ export default function GoogleReviews() {
               {Array.from({ length: 5 }).map((_, i) => <Star key={i} size={12} />)}
             </div>
             <span style={{
-              fontFamily: "var(--font-mono)", fontSize: 11, letterSpacing: "0.08em",
+              fontFamily: "var(--font-sans)", fontSize: 13, letterSpacing: "0.01em",
               color: "#6B6B68",
             }}>on Google</span>
           </div>
@@ -212,9 +212,8 @@ export default function GoogleReviews() {
             rel="noopener noreferrer"
             style={{
               display: "inline-flex", alignItems: "center", gap: 8,
-              fontFamily: "var(--font-mono)", fontSize: 12, letterSpacing: "0.1em",
-              color: "#1A2848", textDecoration: "none",
-              textTransform: "uppercase", fontWeight: 500,
+              fontFamily: "var(--font-sans)", fontSize: 14, letterSpacing: "0.01em",
+              color: "#1A2848", textDecoration: "none", fontWeight: 500,
               borderBottom: "1px solid #1A284844",
               paddingBottom: 3,
               transition: "opacity 0.2s",

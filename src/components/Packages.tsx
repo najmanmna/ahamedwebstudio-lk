@@ -152,9 +152,9 @@ function PackageCard({ pkg, index, entered }: { pkg: Package; index: number; ent
           padding: "4px 12px",
           background: "#F25C43",
           borderRadius: 999,
-          fontFamily: "var(--font-mono)",
-          fontSize: 11, letterSpacing: "0.15em",
-          color: "#fff", textTransform: "uppercase",
+          fontFamily: "var(--font-sans)",
+          fontSize: 13, letterSpacing: "0.01em",
+          color: "#fff",
         }}>
           Most Popular
         </div>
@@ -173,10 +173,9 @@ function PackageCard({ pkg, index, entered }: { pkg: Package; index: number; ent
         {/* Name + tagline */}
         <div style={{ marginBottom: 22 }}>
           <p style={{
-            fontFamily: "var(--font-mono)",
-            fontSize: 11, letterSpacing: "0.16em",
-            color: pkg.highlight ? "rgba(255,255,255,0.65)" : "#4E4E4B",
-            textTransform: "uppercase", marginBottom: 6,
+            fontFamily: "var(--font-sans)",
+            fontSize: 13, letterSpacing: "0.01em",
+            color: pkg.highlight ? "rgba(255,255,255,0.65)" : "#4E4E4B", marginBottom: 6,
           }}>Package</p>
           <h3 style={{
             fontFamily: "var(--font-display)",
@@ -201,17 +200,16 @@ function PackageCard({ pkg, index, entered }: { pkg: Package; index: number; ent
           marginBottom: 22,
         }}>
           <p style={{
-            fontFamily: "var(--font-mono)",
-            fontSize: 11, letterSpacing: "0.12em",
-            color: pkg.highlight ? "rgba(255,255,255,0.6)" : "#4E4E4B",
-            textTransform: "uppercase", marginBottom: 4,
+            fontFamily: "var(--font-sans)",
+            fontSize: 13, letterSpacing: "0.01em",
+            color: pkg.highlight ? "rgba(255,255,255,0.6)" : "#4E4E4B", marginBottom: 4,
           }}>{pkg.priceNote}</p>
           <div style={{ display: "flex", alignItems: "baseline", gap: 6 }}>
             <span style={{
-              fontFamily: "var(--font-mono)",
+              fontFamily: "var(--font-sans)",
               fontSize: 13, fontWeight: 500,
               color: pkg.highlight ? "rgba(255,255,255,0.65)" : "#4E4E4B",
-              letterSpacing: "0.05em",
+              letterSpacing: "0.01em",
             }}>LKR</span>
             <span style={{
               fontFamily: "var(--font-display)",
@@ -234,10 +232,9 @@ function PackageCard({ pkg, index, entered }: { pkg: Package; index: number; ent
               <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
             </svg>
             <span style={{
-              fontFamily: "var(--font-mono)",
-              fontSize: 11, letterSpacing: "0.12em",
+              fontFamily: "var(--font-sans)",
+              fontSize: 13, letterSpacing: "0.01em",
               color: pkg.highlight ? "rgba(255,255,255,0.75)" : pkg.timelineColor,
-              textTransform: "uppercase",
             }}>{pkg.timeline} delivery</span>
           </div>
         </div>
@@ -281,25 +278,23 @@ function PackageCard({ pkg, index, entered }: { pkg: Package; index: number; ent
                 <rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9h6M9 12h6M9 15h4"/>
               </svg>
               <span style={{
-                fontFamily: "var(--font-mono)",
-                fontSize: 11, letterSpacing: "0.1em",
+                fontFamily: "var(--font-sans)",
+                fontSize: 13, letterSpacing: "0.01em",
                 color: pkg.cms.included ? "#F25C43" : (pkg.highlight ? "rgba(255,255,255,0.7)" : "#4E4E4B"),
-                textTransform: "uppercase",
               }}>
                 Content editor (CMS)
               </span>
             </div>
             {pkg.cms.included ? (
               <span style={{
-                fontFamily: "var(--font-mono)", fontSize: 11,
-                color: "#F25C43", letterSpacing: "0.1em",
-                textTransform: "uppercase", fontWeight: 500,
+                fontFamily: "var(--font-sans)", fontSize: 13,
+                color: "#F25C43", letterSpacing: "0.01em", fontWeight: 500,
               }}>Included</span>
             ) : (
               <span style={{
-                fontFamily: "var(--font-mono)", fontSize: 11,
+                fontFamily: "var(--font-sans)", fontSize: 13,
                 color: pkg.highlight ? "rgba(255,255,255,0.6)" : "#C8A96E",
-                letterSpacing: "0.1em",
+                letterSpacing: "0.01em",
               }}>+ LKR {pkg.cms.price}</span>
             )}
           </div>
@@ -312,10 +307,9 @@ function PackageCard({ pkg, index, entered }: { pkg: Package; index: number; ent
           borderRadius: 6, marginBottom: 20,
         }}>
           <p style={{
-            fontFamily: "var(--font-mono)",
-            fontSize: 10, letterSpacing: "0.15em",
-            color: pkg.highlight ? "rgba(255,255,255,0.5)" : "#4E4E4B",
-            textTransform: "uppercase", marginBottom: 4,
+            fontFamily: "var(--font-sans)",
+            fontSize: 12, letterSpacing: "0.01em",
+            color: pkg.highlight ? "rgba(255,255,255,0.5)" : "#4E4E4B", marginBottom: 4,
           }}>Ideal for</p>
           <p style={{
             fontFamily: "var(--font-sans)",
@@ -336,9 +330,8 @@ function PackageCard({ pkg, index, entered }: { pkg: Package; index: number; ent
             background: pkg.highlight ? "#25D366" : "#1A2848",
             color: "#fff",
             borderRadius: 6,
-            fontFamily: "var(--font-mono)",
-            fontSize: 12, letterSpacing: "0.12em",
-            textTransform: "uppercase", textDecoration: "none",
+            fontFamily: "var(--font-sans)",
+            fontSize: 14, letterSpacing: "0.01em", textDecoration: "none",
             fontWeight: 500,
             transition: "background 0.25s, transform 0.2s",
             boxShadow: pkg.highlight ? "0 6px 24px rgba(37,211,102,0.3)" : "none",
@@ -426,8 +419,8 @@ export default function Packages() {
                 display: "inline-flex", alignItems: "center", gap: 6,
                 padding: "5px 12px",
                 background: "#fff", border: "1px solid #E5E3DD", borderRadius: 999,
-                fontFamily: "var(--font-mono)", fontSize: 10.5, letterSpacing: "0.08em",
-                color: "#4E4E4B", textTransform: "uppercase",
+                fontFamily: "var(--font-sans)", fontSize: 12.5, letterSpacing: "0.01em",
+                color: "#4E4E4B",
               }}>
                 <Check color="#1A2848" />
                 {t}
@@ -455,9 +448,8 @@ export default function Packages() {
                 flex: 1,
                 padding: "10px 8px",
                 borderRadius: 7,
-                fontFamily: "var(--font-mono)",
-                fontSize: 9, letterSpacing: "0.1em",
-                textTransform: "uppercase",
+                fontFamily: "var(--font-sans)",
+                fontSize: 11, letterSpacing: "0.01em",
                 textAlign: "center",
                 cursor: "pointer",
                 display: "flex", flexDirection: "column",
@@ -472,9 +464,8 @@ export default function Packages() {
               {["Portfolio", "Business", "Store"][i]}
               {pkg.highlight && (
                 <span style={{
-                  fontSize: 7, letterSpacing: "0.14em",
+                  fontSize: 10, letterSpacing: "0.01em",
                   color: mobileActive === i ? pkg.color : "#C5C3BD",
-                  textTransform: "uppercase",
                 }}>Popular</span>
               )}
             </button>
@@ -549,8 +540,8 @@ export default function Packages() {
               <span style={{
                 padding: "2px 9px", borderRadius: 999,
                 background: "#FEF0ED", border: "1px solid #F25C4333",
-                fontFamily: "var(--font-mono)", fontSize: 9, letterSpacing: "0.1em",
-                color: "#F25C43", textTransform: "uppercase", fontWeight: 500,
+                fontFamily: "var(--font-sans)", fontSize: 11, letterSpacing: "0.01em",
+                color: "#F25C43", fontWeight: 500,
               }}>New</span>
             </div>
             <p style={{
@@ -562,8 +553,8 @@ export default function Packages() {
           {/* CTA */}
           <div style={{
             display: "flex", alignItems: "center", gap: 6, flexShrink: 0,
-            fontFamily: "var(--font-mono)", fontSize: 11, letterSpacing: "0.1em",
-            color: "#F25C43", textTransform: "uppercase", fontWeight: 500,
+            fontFamily: "var(--font-sans)", fontSize: 13, letterSpacing: "0.01em",
+            color: "#F25C43", fontWeight: 500,
           }} className="store-package-banner-cta">
             View Packages
             <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"><path d="M7 17L17 7M7 7h10v10"/></svg>

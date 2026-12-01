@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import s from "./prayerstop.module.css";
 import { NAV_LINKS } from "./data";
 import { PsAppIcon } from "./PsLogo";
-import { DownloadIcon } from "./icons";
+import { PlayIcon } from "./icons";
 
 export default function PsNav() {
   const [scrolled, setScrolled] = useState(false);
@@ -32,7 +32,6 @@ export default function PsNav() {
         <a href="#top" className={s.brand} onClick={close} aria-label="PrayerStop, back to top">
           <PsAppIcon size={34} />
           <span className={s.brandName}>PrayerStop</span>
-          <span className={s.betaTag}>Beta</span>
         </a>
 
         <nav className={s.navLinks} aria-label="Page sections">
@@ -45,8 +44,8 @@ export default function PsNav() {
 
         <div className={s.navActions}>
           <a href="#download" className={`${s.btn} ${s.btnPrimary} ${s.btnSm}`} onClick={close}>
-            <DownloadIcon size={16} />
-            Download
+            <PlayIcon size={15} />
+            Get the app
           </a>
           <button
             type="button"

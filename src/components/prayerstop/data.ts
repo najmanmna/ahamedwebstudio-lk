@@ -1,16 +1,9 @@
 // ── PrayerStop landing page: content & config ────────────────────────────────
 // Everything a release changes (download link, version) lives at the top.
 
-/**
- * Where the "Download" buttons point.
- *
- * Currently the EAS build page for the Android beta. On an Android phone that
- * page offers an "Install" button that downloads the APK. To serve the APK
- * directly instead, drop it in /public/prayerstop/ and change this to e.g.
- * "/prayerstop/PrayerStop-1.0.0.apk".
- */
-export const APK_URL =
-  "https://expo.dev/accounts/najmanaws/projects/PrayerStop/builds/cde3f430-7b37-479e-8fff-5509b86e5f63";
+/** Where every "Get it on Google Play" button points. */
+export const PLAY_STORE_URL =
+  "https://play.google.com/store/apps/details?id=com.ahamedwebstudio.prayerstop";
 
 export const APP_VERSION = "1.0.0";
 export const MIN_ANDROID = "Android 7.0 or newer";
@@ -25,7 +18,7 @@ export function waLink(text: string) {
 }
 
 export const FEEDBACK_LINK = waLink(
-  "Assalamu Alaikum, I'm testing the PrayerStop beta and have some feedback:\n\n"
+  "Assalamu Alaikum, I'm using PrayerStop and have some feedback:\n\n"
 );
 
 export const NAV_LINKS = [
@@ -122,28 +115,16 @@ export const STEPS = [
 
 export const INSTALL_STEPS: { title: string; body: string }[] = [
   {
-    title: "Open this page on your Android phone",
-    body: "The app installs on the phone itself, so start there rather than on a computer.",
-  },
-  {
-    title: "Tap Download for Android",
-    body: "The download page opens. Tap Install there to download the PrayerStop APK file.",
-  },
-  {
-    title: "Open the downloaded file",
-    body: "Tap the download notification, or find the file in your Files or Downloads app.",
-  },
-  {
-    title: "Allow installs from your browser",
-    body: "If Android asks, tap Settings, turn on Allow from this source, then go back. You only need to do this once.",
+    title: "Open Google Play on your Android phone",
+    body: "Tap Get it on Google Play on this page from your phone, or search for PrayerStop in the Play Store.",
   },
   {
     title: "Tap Install",
-    body: "If Google Play Protect warns that it doesn't recognise the app, tap More details, then Install anyway. This happens with any app that isn't on the Play Store yet.",
+    body: "PrayerStop is a small download and needs no account.",
   },
   {
     title: "Open PrayerStop and allow location",
-    body: "Location is how it finds your zone and nearby mosques. Allow notifications too if you want prayer reminders.",
+    body: "Location is how it finds your ACJU zone and the mosques near you. Allow notifications too if you want prayer reminders.",
   },
 ];
 
@@ -178,10 +159,6 @@ export const LIMITATIONS = [
     title: "Prayer start times, not jama'ah times",
     body: "Times follow the ACJU timetable. Each mosque's own jama'ah time isn't shown.",
   },
-  {
-    title: "Manual updates",
-    body: "It isn't on Google Play yet, so new versions are installed from this page.",
-  },
 ];
 
 export const FAQS: { q: string; a: string }[] = [
@@ -194,10 +171,6 @@ export const FAQS: { q: string; a: string }[] = [
     a: "From the official ACJU (All Ceylon Jamiyyathul Ulama) timetables. Sri Lanka is divided into 13 ACJU zones, and PrayerStop picks yours from your location. You can see which zone it's using in Settings.",
   },
   {
-    q: "Is it safe to install an APK from outside the Play Store?",
-    a: "PrayerStop is built and published by Ahamed Web Studio, and this page is its official download. Only install it from here. Android shows a warning for any app installed outside the Play Store. That's expected, and it's why the install steps above include it.",
-  },
-  {
     q: "Why does it need my location?",
     a: "To work out your ACJU prayer zone, find mosques near you, and calculate how long it takes to reach them. Without location, it can't recommend a place to pray.",
   },
@@ -207,18 +180,18 @@ export const FAQS: { q: string; a: string }[] = [
   },
   {
     q: "Is there an iPhone version?",
-    a: "Not yet. The beta is Android only.",
+    a: "Not yet. PrayerStop is available for Android on Google Play.",
   },
   {
     q: "My reminders aren't arriving. What should I check?",
     a: "Make sure notifications are allowed for PrayerStop. Some phones also need Alarms & reminders turned on for the app, and battery optimisation turned off, so reminders can arrive on time.",
   },
   {
-    q: "How do I update to a new version?",
-    a: "Come back to this page, download the latest version, and install it over the one you have. You don't need to uninstall first.",
+    q: "How do I update PrayerStop?",
+    a: "Google Play updates it for you, like your other apps. You can also open PrayerStop's page in the Play Store and tap Update.",
   },
   {
     q: "A mosque is missing, or something looks wrong. What do I do?",
-    a: "Send it on WhatsApp. Tell us the mosque name or what you saw, and where you were. Reports like these are what the beta is for.",
+    a: "Send it on WhatsApp. Tell us the mosque name or what you saw, and where you were. Reports like these help us improve PrayerStop for everyone.",
   },
 ];

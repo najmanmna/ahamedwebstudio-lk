@@ -58,9 +58,9 @@ export default function Footer() {
                   color: "#fff", display: "block", lineHeight: 1.1,
                 }}>Ahamed Web Studio</span>
                 <span style={{
-                  fontFamily: "var(--font-mono)",
-                  fontSize: 10, letterSpacing: "0.16em",
-                  color: "rgba(255,255,255,0.45)", textTransform: "uppercase",
+                  fontFamily: "var(--font-sans)",
+                  fontSize: 12, letterSpacing: "0.01em",
+                  color: "rgba(255,255,255,0.45)",
                 }}>Colombo, Sri Lanka</span>
               </div> */}
             </div>
@@ -81,8 +81,8 @@ export default function Footer() {
                 boxShadow: "0 0 0 3px rgba(37,211,102,0.15)",
               }} />
               <span style={{
-                fontFamily: "var(--font-mono)",
-                fontSize: 11, letterSpacing: "0.12em",
+                fontFamily: "var(--font-sans)",
+                fontSize: 13, letterSpacing: "0.01em",
                 color: "rgba(255,255,255,0.5)",
               }}>Colombo · {time}</span>
             </div>
@@ -94,8 +94,8 @@ export default function Footer() {
                 <path d="M9 12l2 2 4-4"/>
               </svg>
               <span style={{
-                fontFamily: "var(--font-mono)",
-                fontSize: 11, letterSpacing: "0.12em",
+                fontFamily: "var(--font-sans)",
+                fontSize: 13, letterSpacing: "0.01em",
                 color: "rgba(255,255,255,0.5)",
               }}>Registered Business in Sri Lanka</span>
             </div>
@@ -104,10 +104,9 @@ export default function Footer() {
           {/* Nav column */}
           <div>
             <p style={{
-              fontFamily: "var(--font-mono)",
-              fontSize: 11, letterSpacing: "0.16em",
-              color: "rgba(255,255,255,0.45)",
-              textTransform: "uppercase", marginBottom: 16,
+              fontFamily: "var(--font-sans)",
+              fontSize: 13, letterSpacing: "0.01em",
+              color: "rgba(255,255,255,0.45)", marginBottom: 16,
             }}>Navigate</p>
             <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
               {[
@@ -145,10 +144,9 @@ export default function Footer() {
           {/* Contact column */}
           <div>
             <p style={{
-              fontFamily: "var(--font-mono)",
-              fontSize: 11, letterSpacing: "0.16em",
-              color: "rgba(255,255,255,0.45)",
-              textTransform: "uppercase", marginBottom: 16,
+              fontFamily: "var(--font-sans)",
+              fontSize: 13, letterSpacing: "0.01em",
+              color: "rgba(255,255,255,0.45)", marginBottom: 16,
             }}>Get in touch</p>
             <div style={{ display: "flex", flexDirection: "column", gap: 12, marginBottom: 20 }}>
               <a
@@ -174,7 +172,7 @@ export default function Footer() {
                   </svg>
                 </div>
                 <div>
-                  <p style={{ fontFamily: "var(--font-mono)", fontSize: 11, letterSpacing: "0.1em", color: "rgba(255,255,255,0.45)", marginBottom: 1 }}>WhatsApp</p>
+                  <p style={{ fontFamily: "var(--font-sans)", fontSize: 13, letterSpacing: "0.01em", color: "rgba(255,255,255,0.45)", marginBottom: 1 }}>WhatsApp</p>
                   <p style={{ fontFamily: "var(--font-sans)", fontSize: 14, color: "rgba(255,255,255,0.8)", fontWeight: 400 }}>+94 71 741 1188</p>
                 </div>
               </a>
@@ -200,7 +198,7 @@ export default function Footer() {
                   </svg>
                 </div>
                 <div>
-                  <p style={{ fontFamily: "var(--font-mono)", fontSize: 11, letterSpacing: "0.1em", color: "rgba(255,255,255,0.45)", marginBottom: 1 }}>Email</p>
+                  <p style={{ fontFamily: "var(--font-sans)", fontSize: 13, letterSpacing: "0.01em", color: "rgba(255,255,255,0.45)", marginBottom: 1 }}>Email</p>
                   <p style={{ fontFamily: "var(--font-sans)", fontSize: 14, color: "rgba(255,255,255,0.8)", fontWeight: 400 }}>hello@ahamedwebstudio.com</p>
                 </div>
               </a>
@@ -216,15 +214,15 @@ export default function Footer() {
           flexWrap: "wrap", gap: 12,
         }}>
           <p style={{
-            fontFamily: "var(--font-mono)",
-            fontSize: 11, letterSpacing: "0.12em",
+            fontFamily: "var(--font-sans)",
+            fontSize: 13, letterSpacing: "0.01em",
             color: "rgba(255,255,255,0.4)",
           }}>
             © {year} Ahamed Web Studio · All rights reserved
           </p>
           <p style={{
-            fontFamily: "var(--font-mono)",
-            fontSize: 11, letterSpacing: "0.12em",
+            fontFamily: "var(--font-sans)",
+            fontSize: 13, letterSpacing: "0.01em",
             color: "rgba(255,255,255,0.4)",
           }}>
             Built by Ahamed Web Studio · Colombo 🇱🇰

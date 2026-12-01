@@ -215,11 +215,10 @@ export default function OsPricing() {
           padding: 4px 12px;
           border-radius: 999px;
           background: rgba(242, 92, 67, 0.15);
-          font-family: var(--font-mono);
-          font-size: 11px;
-          letter-spacing: 0.12em;
+          font-family: var(--font-sans);
+          font-size: 13px;
+          letter-spacing: 0.01em;
           color: #F25C43;
-          text-transform: uppercase;
           font-weight: 600;
         }
 
@@ -244,13 +243,13 @@ export default function OsPricing() {
         }
 
         .os-tier-price-note {
-          font-family: var(--font-mono);
+          font-family: var(--font-sans);
           font-size: 13px;
           color: #8A8783;
         }
 
         .os-tier-currency {
-          font-family: var(--font-mono);
+          font-family: var(--font-sans);
           font-size: 16px;
           color: #6B6B68;
           font-weight: 500;
@@ -320,11 +319,10 @@ export default function OsPricing() {
           padding: 16px 0;
           margin-bottom: 24px;
           border-top: 1px solid #F0EEE9;
-          font-family: var(--font-mono);
-          font-size: 12px;
-          letter-spacing: 0.08em;
+          font-family: var(--font-sans);
+          font-size: 14px;
+          letter-spacing: 0.01em;
           color: #8A8783;
-          text-transform: uppercase;
         }
 
         .os-pricing-card.is-highlighted .os-tier-delivery {
@@ -347,10 +345,9 @@ export default function OsPricing() {
           justify-content: center;
           padding: 16px 20px;
           border-radius: 10px;
-          font-family: var(--font-mono);
+          font-family: var(--font-sans);
           font-size: 13px;
-          letter-spacing: 0.1em;
-          text-transform: uppercase;
+          letter-spacing: 0.01em;
           text-decoration: none;
           font-weight: 600;
           transition: all 0.3s ease;

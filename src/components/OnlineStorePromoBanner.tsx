@@ -88,8 +88,8 @@ export default function OnlineStorePromoBanner() {
           background: "rgba(255,255,255,0.1)",
           border: "1px solid rgba(255,255,255,0.2)",
           borderRadius: 7,
-          fontFamily: "var(--font-mono)", fontSize: 11, letterSpacing: "0.1em",
-          color: "#fff", textTransform: "uppercase", fontWeight: 500,
+          fontFamily: "var(--font-sans)", fontSize: 13, letterSpacing: "0.01em",
+          color: "#fff", fontWeight: 500,
           position: "relative", zIndex: 1,
           transition: "background 0.2s, border-color 0.2s",
         }} className="store-promo-banner-cta">

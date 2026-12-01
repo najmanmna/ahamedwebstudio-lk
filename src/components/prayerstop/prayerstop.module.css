@@ -225,17 +225,6 @@
   color: var(--text);
 }
 
-.betaTag {
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--green);
-  background: var(--mint);
-  padding: 3px 8px;
-  border-radius: 999px;
-}
-
 .navLinks {
   display: none;
   gap: 4px;

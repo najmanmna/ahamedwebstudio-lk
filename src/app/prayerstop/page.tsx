@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { Plus_Jakarta_Sans } from "next/font/google";
+import localFont from "next/font/local";
 
 import s from "@/components/prayerstop/prayerstop.module.css";
 import PsNav from "@/components/prayerstop/PsNav";
@@ -11,13 +11,12 @@ import { PsAppIcon, PsMark } from "@/components/prayerstop/PsLogo";
 import {
   ArrowIcon,
   CheckIcon,
-  DownloadIcon,
+  PlayIcon,
   FeatureGlyph,
   InfoIcon,
   WhatsAppIcon,
 } from "@/components/prayerstop/icons";
 import {
-  APK_URL,
   APP_VERSION,
   FAQS,
   FEATURES,
@@ -25,21 +24,24 @@ import {
   INSTALL_STEPS,
   LIMITATIONS,
   MIN_ANDROID,
+  PLAY_STORE_URL,
   PAGE_URL,
   SCREENSHOTS,
   STEPS,
   WORKS_TODAY,
 } from "@/components/prayerstop/data";
 
-const jakarta = Plus_Jakarta_Sans({
-  subsets: ["latin"],
+// Self-hosted (see src/app/layout.tsx for why).
+const jakarta = localFont({
+  src: "../../fonts/plus-jakarta-sans-latin-var.woff2",
+  weight: "200 800",
   variable: "--ps-font",
   display: "swap",
 });
 
 const TITLE = "PrayerStop: Find a mosque you can reach in time";
 const DESCRIPTION =
-  "PrayerStop combines ACJU prayer times, your location and live traffic to show the mosque you can actually reach before the prayer ends. Free Android beta for Sri Lanka.";
+  "PrayerStop combines ACJU prayer times, your location and live traffic to show the mosque you can actually reach before the prayer ends. Free on Google Play for Android in Sri Lanka.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -90,7 +92,8 @@ const structuredData = {
       softwareVersion: APP_VERSION,
       description: DESCRIPTION,
       url: PAGE_URL,
-      downloadUrl: APK_URL,
+      installUrl: PLAY_STORE_URL,
+      downloadUrl: PLAY_STORE_URL,
       offers: { "@type": "Offer", price: "0", priceCurrency: "LKR" },
       author: {
         "@type": "Organization",
@@ -109,16 +112,16 @@ const structuredData = {
   ],
 };
 
-function DownloadButton({ large = false, light = false }: { large?: boolean; light?: boolean }) {
+function PlayButton({ large = false, light = false }: { large?: boolean; light?: boolean }) {
   return (
     <a
-      href={APK_URL}
+      href={PLAY_STORE_URL}
       target="_blank"
       rel="noopener"
       className={`${s.btn} ${light ? s.btnLight : s.btnPrimary} ${large ? s.btnLg : ""}`}
     >
-      <DownloadIcon size={large ? 20 : 18} />
-      Download for Android
+      <PlayIcon size={large ? 20 : 18} />
+      Get it on Google Play
     </a>
   );
 }
@@ -184,7 +187,7 @@ export default function PrayerStopPage() {
             <div className={s.heroCopy}>
               <p className={s.heroBadge}>
                 <span className={s.liveDot} aria-hidden="true" />
-                Android beta · v{APP_VERSION}
+                Now on Google Play
               </p>
               <h1 id="ps-hero-title" className={s.h1}>
                 Find a mosque you can reach in time.
@@ -194,7 +197,7 @@ export default function PrayerStopPage() {
                 you the mosque you can actually get to before the prayer ends.
               </p>
               <div className={s.heroActions}>
-                <DownloadButton large />
+                <PlayButton large />
                 <a href="#how-it-works" className={`${s.btn} ${s.btnGhost} ${s.btnLg}`}>
                   How it works
                   <ArrowIcon />
@@ -336,7 +339,7 @@ export default function PrayerStopPage() {
               id="ps-shots-title"
               eyebrow="Screenshots"
               title="See it in action"
-              lead="Real screens from the current beta, taken in Colombo district."
+              lead="Real screens from the app, taken in Colombo district."
               center
             />
           </div>
@@ -381,18 +384,18 @@ export default function PrayerStopPage() {
             <div className={s.downloadGrid}>
               <div className={s.downloadCard} data-reveal>
                 <PsAppIcon size={64} className={s.downloadIcon} />
-                <p className={s.eyebrowLight}>Download</p>
+                <p className={s.eyebrowLight}>Get the app</p>
                 <h2 id="ps-download-title" className={`${s.h2} ${s.onDark}`}>
-                  Get the PrayerStop beta
+                  Download PrayerStop
                 </h2>
                 <p className={s.downloadLead}>
-                  Free for Android. Install it, use it for a few days, and tell us what you think.
+                  Free on Google Play. No account, no sign-up. Install it and open it when a prayer is due.
                 </p>
-                <DownloadButton large light />
+                <PlayButton large light />
                 <dl className={s.specs}>
                   <div>
                     <dt>Version</dt>
-                    <dd>{APP_VERSION} beta</dd>
+                    <dd>{APP_VERSION}</dd>
                   </div>
                   <div>
                     <dt>Requires</dt>
@@ -410,10 +413,9 @@ export default function PrayerStopPage() {
               </div>
 
               <div className={s.install} data-reveal>
-                <h3 className={s.h3}>How to install</h3>
+                <h3 className={s.h3}>How to get it</h3>
                 <p className={s.installLead}>
-                  PrayerStop isn&apos;t on the Play Store yet, so you install it from a file
-                  (an APK). It takes about a minute.
+                  Three quick steps on your Android phone. It takes about a minute.
                 </p>
                 <ol className={s.installSteps}>
                   {INSTALL_STEPS.map((st, i) => (
@@ -429,8 +431,8 @@ export default function PrayerStopPage() {
                 <p className={s.callout}>
                   <InfoIcon size={18} />
                   <span>
-                    <strong>Updating later?</strong> Download the new version from this page and
-                    install it over the current one. You don&apos;t need to uninstall first.
+                    <strong>Updates are automatic.</strong> Google Play keeps PrayerStop up to
+                    date like your other apps, so there&apos;s nothing to re-download.
                   </span>
                 </p>
               </div>
@@ -438,13 +440,13 @@ export default function PrayerStopPage() {
           </div>
         </section>
 
-        {/* ── BETA STATUS ──────────────────────────────────────────────── */}
-        <section id="beta" className={s.section} aria-labelledby="ps-beta-title">
+        {/* ── GOOD TO KNOW ──────────────────────────────────────────────── */}
+        <section id="good-to-know" className={s.section} aria-labelledby="ps-know-title">
           <div className={s.container}>
             <SectionHead
-              id="ps-beta-title"
-              eyebrow="Beta"
-              title="What to expect from the beta"
+              id="ps-know-title"
+              eyebrow="Good to know"
+              title="What PrayerStop does today"
               lead="The core of PrayerStop works today. Some things are still limited, and it's better you know them up front."
             />
             <div className={s.betaGrid}>
@@ -484,7 +486,7 @@ export default function PrayerStopPage() {
                   Help shape PrayerStop
                 </h2>
                 <p className={s.feedbackLead}>
-                  Every report from the beta goes straight to the developer. Tell us about:
+                  Every report goes straight to the developer. Tell us about:
                 </p>
                 <ul className={s.feedbackList}>
                   <li>A mosque that&apos;s missing or in the wrong place</li>
@@ -524,7 +526,7 @@ export default function PrayerStopPage() {
             <h2 id="ps-final-title" className={s.h2}>
               Next time a prayer is due, you&apos;ll know where to go.
             </h2>
-            <DownloadButton large />
+            <PlayButton large />
           </div>
         </section>
       </main>

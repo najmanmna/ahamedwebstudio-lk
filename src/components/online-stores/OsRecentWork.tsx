@@ -128,11 +128,10 @@ export default function OsRecentWork() {
         }
 
         .os-work-eyebrow {
-          font-family: var(--font-mono);
-          font-size: 12px;
-          letter-spacing: 0.14em;
+          font-family: var(--font-sans);
+          font-size: 14px;
+          letter-spacing: 0.01em;
           color: #8A8783;
-          text-transform: uppercase;
           margin-bottom: 16px;
           font-weight: 500;
         }
@@ -236,10 +235,9 @@ export default function OsRecentWork() {
           background: #1A2848;
           color: #FFFFFF;
           border-radius: 8px;
-          font-family: var(--font-mono);
-          font-size: 12.5px;
-          letter-spacing: 0.1em;
-          text-transform: uppercase;
+          font-family: var(--font-sans);
+          font-size: 14.5px;
+          letter-spacing: 0.01em;
           text-decoration: none;
           font-weight: 600;
           transition: all 0.2s ease;

@@ -1,28 +1,26 @@
 import type { Metadata, Viewport } from "next";
-import { Playfair_Display, DM_Sans, DM_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import StructuredData from "@/components/StructuredData";
 import "./globals.css";
 
 // ── FONTS ────────────────────────────────────────────────────────────────────
-const playfair = Playfair_Display({
-  subsets: ["latin"],
-  weight: ["400", "600", "700"],
+// Self-hosted Latin variable fonts (from Google Fonts) in src/fonts. Loading
+// them through next/font/google made builds fail intermittently when Google
+// served font URLs Turbopack can't parse.
+const playfair = localFont({
+  src: "../fonts/playfair-display-latin-var.woff2",
+  weight: "400 700",
   variable: "--font-display",
   display: "swap",
+  fallback: ["Georgia", "serif"],
 });
 
-const dmSans = DM_Sans({
-  subsets: ["latin"],
-  weight: ["300", "400", "500"],
+const dmSans = localFont({
+  src: "../fonts/dm-sans-latin-var.woff2",
+  weight: "300 500",
   variable: "--font-sans",
   display: "swap",
-});
-
-const dmMono = DM_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-mono",
-  display: "swap",
+  fallback: ["system-ui", "sans-serif"],
 });
 
 // ── METADATA ─────────────────────────────────────────────────────────────────
@@ -105,7 +103,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${playfair.variable} ${dmSans.variable} ${dmMono.variable}`}
+      className={`${playfair.variable} ${dmSans.variable}`}
     >
       <body>
         <StructuredData />

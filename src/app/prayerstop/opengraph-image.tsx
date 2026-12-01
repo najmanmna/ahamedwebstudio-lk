@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
 
-export const alt = "PrayerStop: Find a mosque you can reach in time. Free Android beta for Sri Lanka.";
+export const alt = "PrayerStop: Find a mosque you can reach in time. Free on Google Play for Android in Sri Lanka.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -49,7 +49,7 @@ export default async function OpenGraphImage() {
                 borderRadius: 999,
               }}
             >
-              Free Android beta · Sri Lanka
+              Free on Google Play · Sri Lanka
             </div>
           </div>
         </div>

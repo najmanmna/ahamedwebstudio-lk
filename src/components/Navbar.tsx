@@ -54,10 +54,9 @@ export default function Navbar() {
       <style>{`
         .nav-link {
           position: relative;
-          font-family: var(--font-mono);
-          font-size: 11px;
-          letter-spacing: 0.14em;
-          text-transform: uppercase;
+          font-family: var(--font-sans);
+          font-size: 13px;
+          letter-spacing: 0.01em;
           color: #4E4E4B;
           text-decoration: none;
           padding: 4px 0;
@@ -156,10 +155,9 @@ export default function Navbar() {
                 padding: "8px 16px",
                 background: "#25D366",
                 borderRadius: 6,
-                fontFamily: "var(--font-mono)",
-                fontSize: 12, letterSpacing: "0.11em",
+                fontFamily: "var(--font-sans)",
+                fontSize: 14, letterSpacing: "0.01em",
                 color: "#fff", textDecoration: "none",
-                textTransform: "uppercase",
                 transition: "background 0.2s, transform 0.2s",
                 boxShadow: "0 2px 12px rgba(37,211,102,0.25)",
               }}
@@ -244,9 +242,9 @@ export default function Navbar() {
           borderBottom: "1px solid #E5E3DD",
         }}>
           <span style={{
-            fontFamily: "var(--font-mono)",
-            fontSize: 12, letterSpacing: "0.16em",
-            color: "#4E4E4B", textTransform: "uppercase",
+            fontFamily: "var(--font-sans)",
+            fontSize: 14, letterSpacing: "0.01em",
+            color: "#4E4E4B",
           }}>Menu</span>
           <button
             onClick={() => setMenuOpen(false)}
@@ -278,7 +276,7 @@ export default function Navbar() {
               }}
             >
               {l.label}
-              <span style={{ fontFamily: "var(--font-mono)", fontSize: 12, color: "#C5C3BD", letterSpacing: "0.12em" }}>
+              <span style={{ fontFamily: "var(--font-sans)", fontSize: 14, color: "#C5C3BD", letterSpacing: "0.01em" }}>
                 0{i + 1}
               </span>
             </a>
@@ -296,10 +294,9 @@ export default function Navbar() {
               padding: "14px",
               background: "#25D366",
               borderRadius: 8,
-              fontFamily: "var(--font-mono)",
-              fontSize: 13, letterSpacing: "0.12em",
+              fontFamily: "var(--font-sans)",
+              fontSize: 13, letterSpacing: "0.01em",
               color: "#fff", textDecoration: "none",
-              textTransform: "uppercase",
               boxShadow: "0 4px 20px rgba(37,211,102,0.3)",
             }}
           >

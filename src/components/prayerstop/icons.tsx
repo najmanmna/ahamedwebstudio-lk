@@ -77,6 +77,18 @@ export function DownloadIcon({ size = 18, className }: P) {
   );
 }
 
+/** The four-colour Google Play logo (paths from Ionicons, MIT). */
+export function PlayIcon({ size = 18, className }: P) {
+  return (
+    <svg width={size} height={size} viewBox="48 32 410 448" className={className} aria-hidden="true">
+      <path d="M48 59.49v393a4.33 4.33 0 007.37 3.07L260 256 55.37 56.42A4.33 4.33 0 0048 59.49z" fill="#00A0FF" />
+      <path d="M345.8 174L89.22 32.64l-.16-.09c-4.42-2.4-8.62 3.58-5 7.06l201.13 192.32z" fill="#00E676" />
+      <path d="M84.08 472.39c-3.64 3.48.56 9.46 5 7.06l.16-.09L345.8 338l-60.61-57.95z" fill="#F44336" />
+      <path d="M449.38 231l-71.65-39.46L310.36 256l67.37 64.43L449.38 281c19.49-10.77 19.49-39.23 0-50z" fill="#FFCA28" />
+    </svg>
+  );
+}
+
 export function ArrowIcon({ size = 16, className }: P) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" {...stroke} strokeWidth={2} className={className} aria-hidden="true">

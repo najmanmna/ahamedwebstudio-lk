@@ -98,9 +98,9 @@ export default function CTA() {
           }}>
             <div style={{ width: 7, height: 7, borderRadius: "50%", background: "#25D366" }} />
             <span style={{
-              fontFamily: "var(--font-mono)",
-              fontSize: 12, letterSpacing: "0.15em",
-              color: "rgba(255,255,255,0.75)", textTransform: "uppercase",
+              fontFamily: "var(--font-sans)",
+              fontSize: 14, letterSpacing: "0.01em",
+              color: "rgba(255,255,255,0.75)",
             }}>Ready to start your project</span>
           </div>
 
@@ -157,9 +157,8 @@ export default function CTA() {
                 padding: "18px 36px",
                 color: "#fff",
                 borderRadius: 8,
-                fontFamily: "var(--font-mono)",
-                fontSize: 13, letterSpacing: "0.12em",
-                textTransform: "uppercase",
+                fontFamily: "var(--font-sans)",
+                fontSize: 13, letterSpacing: "0.01em",
                 textDecoration: "none",
                 fontWeight: 500,
                 animation: "waPulse 2.5s ease infinite",
@@ -201,10 +200,9 @@ export default function CTA() {
               }}>
                 <span style={{ display: "flex" }}>{item.icon}</span>
                 <span style={{
-                  fontFamily: "var(--font-mono)",
-                  fontSize: 12, letterSpacing: "0.12em",
+                  fontFamily: "var(--font-sans)",
+                  fontSize: 14, letterSpacing: "0.01em",
                   color: "rgba(255,255,255,0.6)",
-                  textTransform: "uppercase",
                 }}>{item.text}</span>
               </div>
             ))}
@@ -244,8 +242,8 @@ export default function CTA() {
                 <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.67A2 2 0 012 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 8.09a16 16 0 006 6l.36-.36a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/>
               </svg>
               <span style={{
-                fontFamily: "var(--font-mono)",
-                fontSize: 12, letterSpacing: "0.1em",
+                fontFamily: "var(--font-sans)",
+                fontSize: 14, letterSpacing: "0.01em",
                 color: "rgba(255,255,255,0.65)",
               }}>+94 71 741 1188</span>
             </a>
@@ -263,8 +261,8 @@ export default function CTA() {
                 <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>
               </svg>
               <span style={{
-                fontFamily: "var(--font-mono)",
-                fontSize: 12, letterSpacing: "0.1em",
+                fontFamily: "var(--font-sans)",
+                fontSize: 14, letterSpacing: "0.01em",
                 color: "rgba(255,255,255,0.65)",
               }}>hello@ahamedwebstudio.com</span>
             </a>

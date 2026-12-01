@@ -77,9 +77,9 @@ function Stat({ value, label, visible, delay }: { value: string; label: string; 
         marginBottom: 4,
       }}>{value}</p>
       <p style={{
-        fontFamily: "var(--font-mono)",
-        fontSize: 11, letterSpacing: "0.14em",
-        color: "#4E4E4B", textTransform: "uppercase",
+        fontFamily: "var(--font-sans)",
+        fontSize: 13, letterSpacing: "0.01em",
+        color: "#4E4E4B",
       }}>{label}</p>
     </div>
   );
@@ -190,14 +190,14 @@ export default function About() {
                 }} />
                 <div>
                   <p style={{
-                    fontFamily: "var(--font-mono)",
-                    fontSize: 11, letterSpacing: "0.12em",
-                    color: "#1A2848", textTransform: "uppercase",
+                    fontFamily: "var(--font-sans)",
+                    fontSize: 13, letterSpacing: "0.01em",
+                    color: "#1A2848",
                     lineHeight: 1.4,
                   }}>Available now</p>
                   <p style={{
-                    fontFamily: "var(--font-mono)",
-                    fontSize: 10, letterSpacing: "0.1em",
+                    fontFamily: "var(--font-sans)",
+                    fontSize: 12, letterSpacing: "0.01em",
                     color: "#4E4E4B",
                   }}>Colombo, Sri Lanka</p>
                 </div>
@@ -293,9 +293,9 @@ export default function About() {
                   color: "#1C1C1A", marginBottom: 2,
                 }}>Ahamed Najman</p>
                 <p style={{
-                  fontFamily: "var(--font-mono)",
-                  fontSize: 11, letterSpacing: "0.12em",
-                  color: "#4E4E4B", textTransform: "uppercase",
+                  fontFamily: "var(--font-sans)",
+                  fontSize: 13, letterSpacing: "0.01em",
+                  color: "#4E4E4B",
                 }}>Founder · Ahamed Web Studio · Colombo</p>
               </div>
               <a
@@ -308,10 +308,9 @@ export default function About() {
                   padding: "9px 16px",
                   background: "#25D366",
                   borderRadius: 6,
-                  fontFamily: "var(--font-mono)",
-                  fontSize: 12, letterSpacing: "0.1em",
-                  color: "#fff", textDecoration: "none",
-                  textTransform: "uppercase", flexShrink: 0,
+                  fontFamily: "var(--font-sans)",
+                  fontSize: 14, letterSpacing: "0.01em",
+                  color: "#fff", textDecoration: "none", flexShrink: 0,
                   boxShadow: "0 4px 16px rgba(37,211,102,0.3)",
                   transition: "transform 0.2s, box-shadow 0.2s",
                 }}
@@ -339,9 +338,9 @@ export default function About() {
           transition: "opacity 0.6s ease 0.5s",
         }}>
           <p style={{
-            fontFamily: "var(--font-mono)",
-            fontSize: 11, letterSpacing: "0.18em",
-            color: "#4E4E4B", textTransform: "uppercase",
+            fontFamily: "var(--font-sans)",
+            fontSize: 13, letterSpacing: "0.01em",
+            color: "#4E4E4B",
             marginBottom: 20, textAlign: "center",
           }}>Why clients come back</p>
 

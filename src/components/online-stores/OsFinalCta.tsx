@@ -49,8 +49,8 @@ export default function OsFinalCta() {
         </h2>
 
         <p style={{
-          fontFamily: "var(--font-mono)", fontSize: 14, letterSpacing: "0.08em",
-          color: "#8A8783", textTransform: "uppercase", marginBottom: 40,
+          fontFamily: "var(--font-sans)", fontSize: 14, letterSpacing: "0.01em",
+          color: "#8A8783", marginBottom: 40,
         }}>
           Start from just LKR 29,900
         </p>
@@ -64,8 +64,7 @@ export default function OsFinalCta() {
             padding: "18px 36px",
             background: "#25D366", color: "#fff",
             borderRadius: 8,
-            fontFamily: "var(--font-mono)", fontSize: 13, letterSpacing: "0.12em",
-            textTransform: "uppercase", textDecoration: "none", fontWeight: 500,
+            fontFamily: "var(--font-sans)", fontSize: 13, letterSpacing: "0.01em", textDecoration: "none", fontWeight: 500,
             transition: "background 0.2s, transform 0.2s",
           }}
           onMouseEnter={e => { e.currentTarget.style.background = "#20BA5A"; e.currentTarget.style.transform = "translateY(-1px)"; }}
