@@ -12,18 +12,18 @@ import OsFaq from "@/components/online-stores/OsFaq";
 import OsFinalCta from "@/components/online-stores/OsFinalCta";
 
 export const metadata: Metadata = {
-  title: "Online Store Packages | Ahamed Web Studio",
+  title: { absolute: "Online Stores for Growing Businesses | Ahamed Web Studio" },
   description:
-    "Custom online store packages for Sri Lankan businesses, from LKR 29,900. WhatsApp ordering, shopping carts, or full payment gateway checkout — pick the stage that fits.",
+    "Custom online stores planned around how you sell: WhatsApp ordering, cart checkout or full e-commerce with online payments. Built in Colombo for growing businesses.",
   alternates: {
     canonical: "https://www.ahamedwebstudio.lk/online-stores",
   },
   openGraph: {
     type: "website",
     url: "https://www.ahamedwebstudio.lk/online-stores",
-    title: "Start Selling Online from LKR 29,900",
+    title: "Online stores that grow with your business",
     description:
-      "Custom online store packages for Sri Lankan businesses. Fully custom design, Sanity CMS, and a delivery timeline built for your stage.",
+      "Custom online stores planned around how you sell, from WhatsApp ordering to full e-commerce. Fully custom design and Sanity CMS.",
     images: [
       {
         url: "/og-image.jpg",
@@ -35,9 +35,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Start Selling Online from LKR 29,900",
+    title: "Online stores that grow with your business",
     description:
-      "Custom online store packages for Sri Lankan businesses. Fully custom design, Sanity CMS, and a delivery timeline built for your stage.",
+      "Custom online stores planned around how you sell, from WhatsApp ordering to full e-commerce. Fully custom design and Sanity CMS.",
     images: ["/og-image.jpg"],
   },
 };

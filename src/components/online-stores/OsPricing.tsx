@@ -45,13 +45,13 @@ export default function OsPricing() {
             Which store fits your business?
           </h2>
           <p className="os-pricing-subtitle">
-            Every package gets the same premium design and craft. The difference is how orders come in, and how customers pay.
+            Every store gets the same custom design and craft. The difference is how orders come in and how customers pay, so you can start where you are and grow into the next stage.
           </p>
         </div>
 
         <div className="os-pricing-grid">
           {TIERS.map((tier, i) => {
-            const cta = waLink(`Hi Najman, I'm interested in the ${tier.name} package.`);
+            const cta = waLink(`Hi Najman, I'd like to talk about a ${tier.name} for my business.`);
             const isHighlight = tier.highlight;
             
             return (
@@ -65,20 +65,12 @@ export default function OsPricing() {
                   <div className="os-badge-wrapper">
                     {isHighlight && (
                       <span className="os-tier-badge">
-                        Most Popular
+                        Most chosen
                       </span>
                     )}
                   </div>
 
                   <h3 className="os-tier-name">{tier.name}</h3>
-
-                  <div className="os-tier-price-wrap">
-                    {tier.priceNote && (
-                      <span className="os-tier-price-note">{tier.priceNote}</span>
-                    )}
-                    <span className="os-tier-currency">LKR</span>
-                    <span className="os-tier-price">{tier.price}</span>
-                  </div>
 
                   <p className="os-tier-tagline">{tier.tagline}</p>
 
@@ -101,9 +93,9 @@ export default function OsPricing() {
                     target="_blank"
                     rel="noopener noreferrer"
                     className={`os-tier-btn ${isHighlight ? "os-btn-inverted" : "os-btn-secondary"}`}
-                    aria-label={`Get started with the ${tier.name} package`}
+                    aria-label={`Discuss a ${tier.name}`}
                   >
-                    Get Started
+                    Discuss this setup
                   </a>
                 </div>
               </div>
@@ -132,8 +124,9 @@ export default function OsPricing() {
 
         .os-pricing-title {
           font-family: var(--font-display);
+          font-stretch: 118%;
           font-size: clamp(2.2rem, 4.5vw, 3.2rem);
-          font-weight: 700;
+          font-weight: 600;
           color: #1C1C1A;
           line-height: 1.1;
           margin-bottom: 20px;
@@ -212,9 +205,6 @@ export default function OsPricing() {
         .os-tier-badge {
           display: inline-flex;
           align-items: center;
-          padding: 4px 12px;
-          border-radius: 999px;
-          background: rgba(242, 92, 67, 0.15);
           font-family: var(--font-sans);
           font-size: 13px;
           letter-spacing: 0.01em;
@@ -224,8 +214,10 @@ export default function OsPricing() {
 
         .os-tier-name {
           font-family: var(--font-display);
+          font-stretch: 118%;
+          letter-spacing: -0.025em;
           font-size: 24px;
-          font-weight: 700;
+          font-weight: 600;
           color: #1C1C1A;
           margin-bottom: 12px;
           transition: color 0.3s ease;
@@ -257,8 +249,9 @@ export default function OsPricing() {
 
         .os-tier-price {
           font-family: var(--font-display);
+          font-stretch: 118%;
           font-size: 40px;
-          font-weight: 700;
+          font-weight: 600;
           color: #1C1C1A;
           letter-spacing: -0.03em;
         }

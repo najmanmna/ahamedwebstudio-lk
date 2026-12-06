@@ -7,12 +7,6 @@ import { PsAppIcon } from "@/components/prayerstop/PsLogo";
 import { PlayIcon } from "@/components/prayerstop/icons";
 import { PLAY_STORE_URL } from "@/components/prayerstop/data";
 
-const POINTS = [
-  "ACJU prayer times for all 13 zones, picked from your location",
-  "Live, traffic-aware drive times to nearby mosques",
-  "Tells you plainly whether you'll make it before the prayer ends",
-];
-
 export default function PrayerStopFeature() {
   const ref = useRef<HTMLElement>(null);
   const [entered, setEntered] = useState(false);
@@ -40,14 +34,7 @@ export default function PrayerStopFeature() {
     >
       <div className="psf-inner">
         <div className="psf-head">
-          <div className="section-label" style={{ marginBottom: 12 }}>
-            <span>Our Products</span>
-          </div>
-          <h2 id="ps-feature-title" className="psf-title">
-            We build products, too.
-            <br />
-            <span style={{ color: "#126B46" }}>Meet PrayerStop.</span>
-          </h2>
+          <h2 id="ps-feature-title" className="psf-title">We build our own products too</h2>
         </div>
 
         <div className="psf-card">
@@ -61,20 +48,8 @@ export default function PrayerStopFeature() {
             </div>
 
             <p className="psf-pitch">
-              Find a mosque you can actually reach in time. PrayerStop combines prayer times,
-              your location and live traffic to recommend where to pray, right now.
+              Find a mosque you can reach in time, using prayer times and live traffic.
             </p>
-
-            <ul className="psf-points">
-              {POINTS.map((p) => (
-                <li key={p}>
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <path d="m5 12.5 4.5 4.5L19 7.5" />
-                  </svg>
-                  {p}
-                </li>
-              ))}
-            </ul>
 
             <div className="psf-actions">
               <Link href="/prayerstop" className="psf-btn psf-btn-primary">
@@ -122,8 +97,10 @@ export default function PrayerStopFeature() {
         .psf-head { margin-bottom: 40px; }
         .psf-title {
           font-family: var(--font-display);
+          font-stretch: 118%;
+          letter-spacing: -0.025em;
           font-size: clamp(2rem, 4vw, 3rem);
-          font-weight: 700;
+          font-weight: 600;
           color: #1C1C1A;
           line-height: 1.1;
         }

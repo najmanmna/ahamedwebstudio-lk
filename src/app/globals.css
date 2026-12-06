@@ -17,8 +17,9 @@
   --color-white:      #FFFFFF;
 
   /* Typography */
-  --font-display: "Playfair Display", Georgia, serif;
-  --font-sans:    "DM Sans", system-ui, sans-serif;
+  --font-sans:    "Archivo", "Helvetica Neue", Arial, sans-serif;
+  /* Headings use the same family as body text (see layout.tsx). */
+  --font-display: var(--font-sans);
   /* Labels, buttons and eyebrows. Kept under the old variable name so every
      existing usage follows; this is now the body sans, not a monospace. */
   --font-mono:    var(--font-sans);
@@ -68,9 +69,12 @@ body {
 }
 
 /* ── TYPOGRAPHY ────────────────────────────────────────────────────────────── */
+/* Display voice: Archivo at its expanded width. */
 h1, h2, h3, h4 {
   font-family: var(--font-display);
-  font-weight: 700;
+  font-stretch: 118%;
+  font-weight: 600;
+  letter-spacing: -0.025em;
   line-height: 1.1;
   color: var(--color-ink);
 }
@@ -316,4 +320,28 @@ h1, h2, h3, h4 {
 }
 @media (min-width: 769px) {
   .show-mobile  { display: none !important; }
+}
+/* ── Motion system ──────────────────────────────────────────────────────────
+   One vocabulary for the whole site, triggered by an `.is-in` class on the
+   section (see components/useInView.ts):
+   - .m-line  text rises from behind a mask (wrap each line in .m-mask)
+   - .m-fade  soft rise and fade
+   - .m-settle  images scale down into place
+   - .m-draw  rules draw from left to right
+   Stagger with style={{ "--d": "0.1s" }}. */
+:root { --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1); }
+
+.m-mask { display: block; overflow: hidden; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+.m-line { display: block; transform: translateY(105%); transition: transform 0.9s var(--ease-out-soft) var(--d, 0s); }
+.m-fade { opacity: 0; transform: translateY(18px); transition: opacity 0.8s var(--ease-out-soft) var(--d, 0s), transform 0.8s var(--ease-out-soft) var(--d, 0s); }
+.m-settle { opacity: 0; transform: scale(1.04); transition: opacity 1s var(--ease-out-soft) var(--d, 0s), transform 1.2s var(--ease-out-soft) var(--d, 0s); }
+.m-draw { transform: scaleX(0); transform-origin: left center; transition: transform 1.1s var(--ease-out-soft) var(--d, 0s); }
+
+.is-in .m-line,
+.is-in .m-fade,
+.is-in .m-settle,
+.is-in .m-draw { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .m-line, .m-fade, .m-settle, .m-draw { transition: none !important; transform: none !important; opacity: 1 !important; }
 }

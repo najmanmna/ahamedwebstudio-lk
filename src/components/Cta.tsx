@@ -84,31 +84,13 @@ export default function CTA() {
           position: "relative", zIndex: 1,
         }}>
 
-          {/* Label */}
-          <div style={{
-            display: "inline-flex", alignItems: "center", gap: 8,
-            padding: "6px 14px",
-            background: "rgba(255,255,255,0.07)",
-            border: "1px solid rgba(255,255,255,0.12)",
-            borderRadius: 999,
-            marginBottom: 28,
-            opacity: entered ? 1 : 0,
-            transform: entered ? "translateY(0)" : "translateY(10px)",
-            transition: "opacity 0.5s ease 0.1s, transform 0.5s ease 0.1s",
-          }}>
-            <div style={{ width: 7, height: 7, borderRadius: "50%", background: "#25D366" }} />
-            <span style={{
-              fontFamily: "var(--font-sans)",
-              fontSize: 14, letterSpacing: "0.01em",
-              color: "rgba(255,255,255,0.75)",
-            }}>Ready to start your project</span>
-          </div>
 
           {/* Headline */}
           <h2 style={{
-            fontFamily: "var(--font-display)",
+            textWrap: "balance",
+            fontFamily: "var(--font-display)", fontStretch: "118%", letterSpacing: "-0.025em",
             fontSize: "clamp(2.4rem,5vw,4rem)",
-            fontWeight: 700,
+            fontWeight: 600,
             color: "#fff",
             lineHeight: 1.08,
             marginBottom: 20,
@@ -116,8 +98,7 @@ export default function CTA() {
             transform: entered ? "translateY(0)" : "translateY(16px)",
             transition: "opacity 0.6s ease 0.2s, transform 0.6s ease 0.2s",
           }}>
-            Let's build something<br />
-            <span style={{ color: "#F25C43" }}>you're proud of.</span>
+            Tell us what you&apos;re building next.
           </h2>
 
           {/* Subtext */}
@@ -133,7 +114,7 @@ export default function CTA() {
             transform: entered ? "translateY(0)" : "translateY(16px)",
             transition: "opacity 0.6s ease 0.3s, transform 0.6s ease 0.3s",
           }}>
-            Send us a WhatsApp message. We'll reply with questions, a clear timeline, and an honest quote. No commitment required.
+            Tell us about your business and what you need. We&apos;ll reply with a clear plan.
           </p>
 
           {/* Main CTA button */}
@@ -248,7 +229,7 @@ export default function CTA() {
               }}>+94 71 741 1188</span>
             </a>
             <a
-              href="mailto:hello@ahamedwebstudio.com"
+              href="mailto:najmanmna@gmail.com"
               style={{
                 display: "flex", alignItems: "center", gap: 8,
                 textDecoration: "none",
@@ -264,7 +245,7 @@ export default function CTA() {
                 fontFamily: "var(--font-sans)",
                 fontSize: 14, letterSpacing: "0.01em",
                 color: "rgba(255,255,255,0.65)",
-              }}>hello@ahamedwebstudio.com</span>
+              }}>najmanmna@gmail.com</span>
             </a>
           </div>
 

@@ -7,30 +7,26 @@ import "./globals.css";
 // Self-hosted Latin variable fonts (from Google Fonts) in src/fonts. Loading
 // them through next/font/google made builds fail intermittently when Google
 // served font URLs Turbopack can't parse.
-const playfair = localFont({
-  src: "../fonts/playfair-display-latin-var.woff2",
-  weight: "400 700",
-  variable: "--font-display",
-  display: "swap",
-  fallback: ["Georgia", "serif"],
-});
-
-const dmSans = localFont({
-  src: "../fonts/dm-sans-latin-var.woff2",
-  weight: "300 500",
+// One family for the whole site: Archivo (variable weight 100–900, width 62–125%).
+// Headings use its expanded width (font-stretch in globals.css), body text the
+// normal width, so the site has two voices from a single file.
+const archivo = localFont({
+  src: "../fonts/archivo-latin-var.woff2",
+  weight: "100 900",
   variable: "--font-sans",
   display: "swap",
-  fallback: ["system-ui", "sans-serif"],
+  fallback: ["Helvetica Neue", "Arial", "sans-serif"],
+  declarations: [{ prop: "font-stretch", value: "62% 125%" }],
 });
 
 // ── METADATA ─────────────────────────────────────────────────────────────────
 export const metadata: Metadata = {
   title: {
-    default: "Ahamed Web Studio | Professional Websites for Sri Lankan Businesses",
+    default: "Ahamed Web Studio | Web Design & Development Studio in Sri Lanka",
     template: "%s | Ahamed Web Studio",
   },
   description:
-    "We build fast, modern, professional websites for Sri Lankan businesses: e-commerce stores, portfolios, and business sites. Based in Colombo. Talk to us on WhatsApp.",
+    "Design and development studio in Colombo. We plan, design and build online stores, business websites and custom platforms that grow your business, for clients in Sri Lanka and abroad.",
   keywords: [
     "web design sri lanka",
     "website design colombo",
@@ -39,6 +35,8 @@ export const metadata: Metadata = {
     "online store sri lanka",
     "website colombo",
     "ahamed web studio",
+    "web development company sri lanka",
+    "white label web development",
   ],
   authors: [{ name: "Ahamed Najman", url: "https://www.ahamedwebstudio.lk" }],
   creator: "Ahamed Web Studio",
@@ -58,23 +56,23 @@ export const metadata: Metadata = {
     locale: "en_LK",
     url: "https://www.ahamedwebstudio.lk",
     siteName: "Ahamed Web Studio",
-    title: "Ahamed Web Studio | Professional Websites for Sri Lankan Businesses",
+    title: "Ahamed Web Studio | Web Design & Development Studio in Sri Lanka",
     description:
-      "Finally. A website you'll actually be proud of. International design quality at Sri Lankan prices. Talk to us on WhatsApp.",
+      "Websites and platforms, engineered to grow your business. Online stores, business websites and custom platforms, from Colombo to clients worldwide.",
     images: [
       {
         url: "/og-image.jpg",
         width: 1200,
         height: 630,
-        alt: "Ahamed Web Studio: Professional Websites for Sri Lankan Businesses",
+        alt: "Ahamed Web Studio: web design and development studio",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Ahamed Web Studio | Professional Websites for Sri Lankan Businesses",
+    title: "Ahamed Web Studio | Web Design & Development Studio in Sri Lanka",
     description:
-      "Finally. A website you'll actually be proud of. International design quality at Sri Lankan prices.",
+      "Websites and platforms, engineered to grow your business. From Colombo to clients worldwide.",
     images: ["/og-image.jpg"],
   },
   robots: {
@@ -103,7 +101,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${playfair.variable} ${dmSans.variable}`}
+      className={`${archivo.variable}`}
     >
       <body>
         <StructuredData />

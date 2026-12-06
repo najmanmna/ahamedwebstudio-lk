@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 
-// Same navy/coral/gold system as the tier data (data.ts) and the main Packages section.
+// Same navy/coral/gold system as the store set-ups in data.ts.
 const FLOWS = [
   { name: "Starter", color: "#1A2848", steps: ["Browse", "WhatsApp", "Order confirmed"] },
   { name: "Growth", color: "#F25C43", steps: ["Browse", "Cart", "Submit order request", "Business receives email", "Customer confirmation"] },
@@ -93,8 +93,9 @@ export default function OsHowOrderingWorks() {
 
         .os-flows-title {
           font-family: var(--font-display);
+          font-stretch: 118%;
           font-size: clamp(1.75rem, 3.5vw, 2.4rem);
-          font-weight: 700;
+          font-weight: 600;
           color: #1C1C1A;
           text-align: center;
           margin-bottom: 64px;

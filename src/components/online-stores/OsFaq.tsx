@@ -5,19 +5,19 @@ import { useEffect, useRef, useState } from "react";
 const FAQS = [
   {
     q: "Can I upgrade later?",
-    a: "Yes. Businesses can start with Starter and upgrade to Growth or Pro anytime.",
+    a: "Yes. Many businesses start with WhatsApp ordering and move to a cart or full e-commerce as orders grow.",
   },
   {
     q: "Do I need a payment gateway?",
-    a: "No. Only the Pro Store requires one — Starter and Growth work through WhatsApp and manual confirmation.",
+    a: "No. Only full e-commerce needs one. The WhatsApp and cart stores work through WhatsApp or email with manual confirmation.",
   },
   {
     q: "Can I update products myself?",
-    a: "Yes. Every package includes Sanity CMS, so you can add and edit products anytime.",
+    a: "Yes. Every store includes Sanity CMS, so you can add and edit products anytime.",
   },
   {
     q: "How long does it take?",
-    a: "Starter: 5 days. Growth: 7 days. Pro: 21 days.",
+    a: "WhatsApp ordering store: about 5 days. Cart store: about 7 days. Full e-commerce: about 3 weeks.",
   },
 ];
 
@@ -110,8 +110,9 @@ export default function OsFaq() {
 
         .os-faq-title {
           font-family: var(--font-display);
+          font-stretch: 118%;
           font-size: clamp(1.75rem, 3.5vw, 2.6rem);
-          font-weight: 700;
+          font-weight: 600;
           color: #1C1C1A;
           text-align: center;
           margin-bottom: 56px;
@@ -167,6 +168,8 @@ export default function OsFaq() {
 
         .os-faq-question {
           font-family: var(--font-display);
+          font-stretch: 118%;
+          letter-spacing: -0.025em;
           font-size: 19px;
           font-weight: 600;
           color: #1C1C1A;

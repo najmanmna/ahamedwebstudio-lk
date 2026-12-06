@@ -53,8 +53,8 @@ export default function Footer() {
               />
               {/* <div>
                 <span style={{
-                  fontFamily: "var(--font-display)",
-                  fontSize: 14, fontWeight: 700,
+                  fontFamily: "var(--font-display)", fontStretch: "118%", letterSpacing: "-0.025em",
+                  fontSize: 14, fontWeight: 600,
                   color: "#fff", display: "block", lineHeight: 1.1,
                 }}>Ahamed Web Studio</span>
                 <span style={{
@@ -71,7 +71,7 @@ export default function Footer() {
               lineHeight: 1.75, maxWidth: 280,
               marginBottom: 20,
             }}>
-              International-grade websites for Sri Lankan businesses. Fast, beautiful, and built to last.
+              Websites, stores and digital platforms, engineered to grow your business. Colombo, working worldwide.
             </p>
             {/* Live time */}
             <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 10 }}>
@@ -110,9 +110,10 @@ export default function Footer() {
             }}>Navigate</p>
             <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
               {[
-                { label: "Our Work",      href: "/#work" },
-                { label: "Process",       href: "/#process" },
-                { label: "Online Stores", href: "/online-stores" },
+                { label: "Work",          href: "/#work" },
+                { label: "Services",      href: "/#services" },
+                { label: "Online stores", href: "/online-stores" },
+                { label: "Approach",      href: "/#process" },
                 { label: "About",         href: "/#about" },
                 { label: "Contact",       href: "/#contact" },
               ].map(l => (
@@ -178,7 +179,7 @@ export default function Footer() {
               </a>
 
               <a
-                href="mailto:hello@ahamedwebstudio.com"
+                href="mailto:najmanmna@gmail.com"
                 style={{
                   display: "flex", alignItems: "center", gap: 9,
                   textDecoration: "none",
@@ -199,7 +200,7 @@ export default function Footer() {
                 </div>
                 <div>
                   <p style={{ fontFamily: "var(--font-sans)", fontSize: 13, letterSpacing: "0.01em", color: "rgba(255,255,255,0.45)", marginBottom: 1 }}>Email</p>
-                  <p style={{ fontFamily: "var(--font-sans)", fontSize: 14, color: "rgba(255,255,255,0.8)", fontWeight: 400 }}>hello@ahamedwebstudio.com</p>
+                  <p style={{ fontFamily: "var(--font-sans)", fontSize: 14, color: "rgba(255,255,255,0.8)", fontWeight: 400 }}>najmanmna@gmail.com</p>
                 </div>
               </a>
             </div>

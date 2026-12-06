@@ -43,7 +43,7 @@ export default function OsComparison() {
   return (
     <section ref={ref} className="os-comp-section">
       <div className={`os-comp-container ${entered ? "is-visible" : ""}`}>
-        <h2 className="os-comp-title">Compare packages</h2>
+        <h2 className="os-comp-title">Compare the options</h2>
 
         <div className="os-comp-table-wrap">
           <table className="os-comp-table">
@@ -114,8 +114,9 @@ export default function OsComparison() {
 
         .os-comp-title {
           font-family: var(--font-display);
+          font-stretch: 118%;
           font-size: clamp(1.75rem, 3.5vw, 2.4rem);
-          font-weight: 700;
+          font-weight: 600;
           color: #1C1C1A;
           text-align: center;
           margin-bottom: 56px;
@@ -150,8 +151,10 @@ export default function OsComparison() {
           padding: 16px 20px;
           text-align: center;
           font-family: var(--font-display);
+          font-stretch: 118%;
+          letter-spacing: -0.025em;
           font-size: 18px;
-          font-weight: 700;
+          font-weight: 600;
           border-bottom: 2px solid #EAE8E1;
         }
 

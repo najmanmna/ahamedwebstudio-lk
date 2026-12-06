@@ -98,8 +98,9 @@ export default function OsWhyChooseUs() {
 
         .os-why-title {
           font-family: var(--font-display);
+          font-stretch: 118%;
           font-size: clamp(1.75rem, 3.5vw, 2.6rem);
-          font-weight: 700;
+          font-weight: 600;
           color: #1C1C1A;
           text-align: center;
           margin-bottom: 64px;

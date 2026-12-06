@@ -4,10 +4,10 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 
 const NAV_LINKS = [
-  { label: "Work",          href: "/#work" },
-  { label: "Process",       href: "/#process" },
-  { label: "Online Stores", href: "/online-stores" },
-  { label: "About",         href: "/#about" },
+  { label: "Work",     href: "/#work" },
+  { label: "Services", href: "/#services" },
+  { label: "Approach", href: "/#process" },
+  { label: "About",    href: "/#about" },
 ];
 
 export default function Navbar() {

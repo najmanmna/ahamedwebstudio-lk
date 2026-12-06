@@ -138,8 +138,9 @@ export default function OsRecentWork() {
 
         .os-work-title {
           font-family: var(--font-display);
+          font-stretch: 118%;
           font-size: clamp(1.75rem, 3.5vw, 2.6rem);
-          font-weight: 700;
+          font-weight: 600;
           color: #1C1C1A;
           letter-spacing: -0.02em;
         }
@@ -210,8 +211,10 @@ export default function OsRecentWork() {
 
         .os-work-project-name {
           font-family: var(--font-display);
+          font-stretch: 118%;
+          letter-spacing: -0.025em;
           font-size: 24px;
-          font-weight: 700;
+          font-weight: 600;
           color: #1C1C1A;
           margin-bottom: 16px;
         }

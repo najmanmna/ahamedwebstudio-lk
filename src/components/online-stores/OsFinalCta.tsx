@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { waLink } from "./data";
 
-const WA_LINK = waLink("Hi Najman, I'm ready to start selling online. Can you help me pick a package?");
+const WA_LINK = waLink("Hi Najman, I'm ready to start selling online. Can you recommend the right setup for my business?");
 
 const WaIcon = ({ size = 18 }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor">
@@ -40,9 +40,9 @@ export default function OsFinalCta() {
         transition: "opacity 0.6s ease, transform 0.6s ease",
       }}>
         <h2 style={{
-          fontFamily: "var(--font-display)",
+          fontFamily: "var(--font-display)", fontStretch: "118%", letterSpacing: "-0.025em",
           fontSize: "clamp(2rem, 4.5vw, 3rem)",
-          fontWeight: 700, color: "#1C1C1A", lineHeight: 1.15,
+          fontWeight: 600, color: "#1C1C1A", lineHeight: 1.15,
           marginBottom: 20,
         }}>
           Ready to start selling online?
@@ -52,7 +52,7 @@ export default function OsFinalCta() {
           fontFamily: "var(--font-sans)", fontSize: 14, letterSpacing: "0.01em",
           color: "#8A8783", marginBottom: 40,
         }}>
-          Start from just LKR 29,900
+          Tell us how you sell today, and we&apos;ll recommend the right setup.
         </p>
 
         <a

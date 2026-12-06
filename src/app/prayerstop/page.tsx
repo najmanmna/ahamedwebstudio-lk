@@ -186,7 +186,6 @@ export default function PrayerStopPage() {
           <div className={`${s.container} ${s.heroGrid}`}>
             <div className={s.heroCopy}>
               <p className={s.heroBadge}>
-                <span className={s.liveDot} aria-hidden="true" />
                 Now on Google Play
               </p>
               <h1 id="ps-hero-title" className={s.h1}>

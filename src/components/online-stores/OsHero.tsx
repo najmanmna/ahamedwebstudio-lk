@@ -57,16 +57,16 @@ export default function OsHero() {
         
         <div className="os-hero-content">
           <p className={`os-eyebrow ${isVisible ? "is-visible" : ""}`}>
-            Online Store Packages
+            Online stores
           </p>
 
           <h1 className={`os-title ${isVisible ? "is-visible" : ""}`}>
-            Start selling online<br />
-            from <span className="os-highlight">LKR 29,900.</span>
+            Online stores that<br />
+            <span className="os-highlight">grow with your business.</span>
           </h1>
 
           <p className={`os-description ${isVisible ? "is-visible" : ""}`}>
-            A premium online store for your business, whatever stage you&apos;re at. Whether you&apos;re just getting started or ready for full e-commerce, there&apos;s a package built for you.
+            We plan and build custom online stores around how you sell, from WhatsApp ordering to full e-commerce with online payments. Elvyn moved from manual WhatsApp orders to a store we built, and has grown substantially since launch.
           </p>
 
           <div className={`os-actions ${isVisible ? "is-visible" : ""}`}>
@@ -84,7 +84,7 @@ export default function OsHero() {
               onClick={scrollToPricing}
               className="os-btn-secondary"
             >
-              View Packages
+              Compare options
             </a>
           </div>
         </div>
@@ -126,8 +126,10 @@ export default function OsHero() {
 
         .os-title {
           font-family: var(--font-display);
+          font-stretch: 118%;
+          letter-spacing: -0.025em;
           font-size: clamp(2.6rem, 5.5vw, 4rem);
-          font-weight: 700;
+          font-weight: 600;
           line-height: 1.1;
           color: #1C1C1A;
           margin-bottom: 24px;

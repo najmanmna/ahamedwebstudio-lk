@@ -1,3 +1,6 @@
+"use client";
+
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Image from "next/image";
 
 const WA_LINK =
@@ -5,11 +8,17 @@ const WA_LINK =
 const GOOGLE_REVIEWS_LINK = "https://www.google.com/search?q=Ahamed+Web+Studio+Reviews";
 
 // Real client sites, captured at phone size (see /public/work).
-const SHOWCASE = [
-  { src: "/work/hedone-skincare.webp", name: "HEDONE Skincare", slot: "left" },
-  { src: "/work/north-collective.webp", name: "The North Collective", slot: "right" },
-  { src: "/work/elvyn-store.webp", name: "Elvyn Store", slot: "front" },
-] as const;
+const PROJECTS = [
+  { name: "Elvyn Store", kind: "E-commerce · Colombo", src: "/work/elvyn-store.webp" },
+  { name: "HEDONE Skincare", kind: "Brand website · Sri Lanka", src: "/work/hedone-skincare.webp" },
+  { name: "Ignite The Soul", kind: "Brand website · Qatar", src: "/work/ignite-the-soul.webp" },
+  { name: "Noorul Hudha", kind: "Institute website · Sri Lanka", src: "/work/noorul-hudha.webp" },
+  { name: "Ambrins", kind: "Three online stores · Colombo", src: "/work/ambrins.webp" },
+];
+
+const TRUSTED = ["Elvyn", "HEDONE", "Ambrins", "Ignite The Soul", "Noorul Hudha", "The North Collective"];
+
+const AUTOPLAY_MS = 3800;
 
 const WaIcon = ({ size = 16 }: { size?: number }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -32,102 +41,164 @@ const GoogleG = () => (
   </svg>
 );
 
+const REDUCED = "(prefers-reduced-motion: reduce)";
+
+/** Live prefers-reduced-motion value; false during server rendering. */
+function useReducedMotion() {
+  return useSyncExternalStore(
+    (cb) => {
+      const mq = window.matchMedia(REDUCED);
+      mq.addEventListener("change", cb);
+      return () => mq.removeEventListener("change", cb);
+    },
+    () => window.matchMedia(REDUCED).matches,
+    () => false
+  );
+}
+
+/** Position of a phone relative to the one in front: -1 left, 0 front, 1 right, else hidden. */
+function slot(i: number, active: number, n: number) {
+  const d = (i - active + n) % n;
+  if (d === 0) return "front";
+  if (d === 1) return "right";
+  if (d === n - 1) return "left";
+  return "hidden";
+}
+
 export default function Hero() {
+  const n = PROJECTS.length;
+  const [active, setActive] = useState(0);
+  const [ready, setReady] = useState(false); // phones start stacked, then fan out
+  const [paused, setPaused] = useState(false);
+  const motionOk = !useReducedMotion();
+  const stageRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const t = setTimeout(() => setReady(true), 450);
+    return () => clearTimeout(t);
+  }, []);
+
+  // Autoplay: only when motion is allowed, the stage is on screen and not hovered.
+  useEffect(() => {
+    if (!motionOk || paused || !ready) return;
+    let visible = true;
+    const obs = new IntersectionObserver(([e]) => (visible = e.isIntersecting));
+    if (stageRef.current) obs.observe(stageRef.current);
+    const id = setInterval(() => {
+      if (visible && document.visibilityState === "visible") setActive((a) => (a + 1) % n);
+    }, AUTOPLAY_MS);
+    return () => {
+      clearInterval(id);
+      obs.disconnect();
+    };
+  }, [motionOk, paused, ready, n]);
+
+  const current = PROJECTS[active];
+
   return (
     <section className="hx" aria-labelledby="hx-title">
       <div className="hx-grid">
-        {/* ── Copy ── */}
         <div className="hx-copy">
-          <p className="hx-kicker hx-in" style={{ animationDelay: "0.05s" }}>
-            <span className="hx-dot" aria-hidden="true" />
-            Web design studio in Colombo, Sri Lanka
-          </p>
-
-          <h1 id="hx-title" className="hx-title hx-in" style={{ animationDelay: "0.12s" }}>
-            Finally. A website you&apos;ll actually be{" "}
-            <span style={{ color: "#F25C43" }}>proud of.</span>
+          <h1 id="hx-title" className="hx-title">
+            <span className="hx-mask"><span className="hx-line" style={{ animationDelay: "0.05s" }}>We build websites</span></span>
+            <span className="hx-mask"><span className="hx-line" style={{ animationDelay: "0.15s" }}>that <span className="hx-accent">grow</span> businesses.</span></span>
           </h1>
 
-          <p className="hx-lead hx-in" style={{ animationDelay: "0.2s" }}>
-            We build fast, beautiful, professional websites for Sri Lankan businesses, with
-            international design quality and prices that make sense locally.
+          <p className="hx-lead hx-in" style={{ animationDelay: "0.35s" }}>
+            Strategy, design and engineering for online stores, business websites and custom platforms.
           </p>
 
-          <div className="hx-actions hx-in" style={{ animationDelay: "0.28s" }}>
-            <a href={WA_LINK} target="_blank" rel="noopener noreferrer" className="hx-btn hx-btn-wa">
+          <div className="hx-actions hx-in" style={{ animationDelay: "0.45s" }}>
+            <a href={WA_LINK} target="_blank" rel="noopener noreferrer" className="hx-btn hx-btn-primary">
               <WaIcon size={17} />
-              Chat on WhatsApp
+              Start a project
             </a>
             <a href="#work" className="hx-btn hx-btn-ghost">
               See our work
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M12 5v14M6 13l6 6 6-6" />
-              </svg>
             </a>
           </div>
 
-          <div className="hx-proof hx-in" style={{ animationDelay: "0.36s" }}>
-            <a href={GOOGLE_REVIEWS_LINK} target="_blank" rel="noopener noreferrer" className="hx-rating">
-              <GoogleG />
-              <strong>5.0</strong>
-              <span className="hx-stars" aria-label="5 out of 5 stars">
-                <Star /><Star /><Star /><Star /><Star />
-              </span>
-              <span className="hx-muted">on Google</span>
-            </a>
-            <span className="hx-sep" aria-hidden="true" />
-            <span><strong>15+</strong> <span className="hx-muted">projects</span></span>
-            <span className="hx-sep" aria-hidden="true" />
-            <span><strong>7-day</strong> <span className="hx-muted">average delivery</span></span>
-          </div>
+          <ul className="hx-proof hx-in" style={{ animationDelay: "0.6s" }}>
+            <li>
+              <a href={GOOGLE_REVIEWS_LINK} target="_blank" rel="noopener noreferrer" className="hx-rating">
+                <span className="hx-fig">5.0</span>
+                <span className="hx-stars" aria-label="5 out of 5 stars">
+                  <Star /><Star /><Star /><Star /><Star />
+                </span>
+                <span className="hx-cap"><GoogleG /> Google rating</span>
+              </a>
+            </li>
+            <li>
+              <span className="hx-fig">15+</span>
+              <span className="hx-cap">Projects delivered</span>
+            </li>
+            <li>
+              <span className="hx-fig">3</span>
+              <span className="hx-cap">Countries</span>
+            </li>
+          </ul>
         </div>
 
-        {/* ── Real work ── */}
-        <div className="hx-visual hx-in" style={{ animationDelay: "0.2s" }}>
-          <div className="hx-stage">
-            {SHOWCASE.map((p) => (
-              <figure key={p.name} className={`hx-phone hx-phone-${p.slot}`}>
+        {/* ── Live showcase of real client sites ── */}
+        <div
+          className="hx-visual"
+          onMouseEnter={() => setPaused(true)}
+          onMouseLeave={() => setPaused(false)}
+          onFocusCapture={() => setPaused(true)}
+          onBlurCapture={() => setPaused(false)}
+        >
+          <div ref={stageRef} className="hx-stage" aria-hidden="true">
+            {PROJECTS.map((p, i) => (
+              <figure key={p.name} className={`hx-phone is-${ready ? slot(i, active, n) : i === active ? "front" : "hidden"}`}>
                 <Image
                   src={p.src}
-                  alt={`${p.name} website on a phone`}
+                  alt=""
                   width={790}
                   height={1688}
-                  priority={p.slot === "front"}
-                  sizes={p.slot === "front" ? "(max-width: 860px) 48vw, 260px" : "(max-width: 860px) 38vw, 210px"}
+                  priority={i < 3}
+                  sizes="(max-width: 900px) 46vw, 250px"
                 />
               </figure>
             ))}
           </div>
 
-          <figure className="hx-quote">
-            <span className="hx-stars" aria-label="5 out of 5 stars">
-              <Star size={13} /><Star size={13} /><Star size={13} /><Star size={13} /><Star size={13} />
-            </span>
-            <blockquote>
-              &ldquo;For my products I ended up doing even the packaging designs since I
-              couldn&apos;t find anyone with good taste. For the first time someone nailed it and
-              that&apos;s you!!!&rdquo;
-            </blockquote>
-            <figcaption>
-              <strong>Uthpala Pathirana</strong>
-              <span>HEDONE Natural Skincare</span>
-            </figcaption>
-          </figure>
-
-          <a href="#work" className="hx-caption">
-            See all our work
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <path d="M5 12h14M13 6l6 6-6 6" />
-            </svg>
-          </a>
+          <div className="hx-now">
+            <p className="hx-now-text" aria-live="polite">
+              <strong key={current.name}>{current.name}</strong>
+              <span>{current.kind}</span>
+            </p>
+            <div className="hx-ticks" role="group" aria-label="Show project">
+              {PROJECTS.map((p, i) => (
+                <button
+                  key={p.name}
+                  type="button"
+                  className={`hx-tick ${i === active ? "is-on" : ""}`}
+                  aria-label={`Show ${p.name}`}
+                  aria-pressed={i === active}
+                  onClick={() => setActive(i)}
+                >
+                  {i === active && motionOk && !paused && <span key={active} className="hx-tick-fill" />}
+                </button>
+              ))}
+            </div>
+          </div>
         </div>
+      </div>
+
+      <div className="hx-trusted hx-in" style={{ animationDelay: "0.8s" }}>
+        <span className="hx-trusted-label">Trusted by</span>
+        <ul>
+          {TRUSTED.map((t) => (
+            <li key={t}>{t}</li>
+          ))}
+        </ul>
       </div>
 
       <style>{`
         .hx {
           background: var(--color-cream);
-          padding-top: clamp(6.5rem, 12vw, 8.5rem);
-          padding-bottom: clamp(4rem, 8vw, 6.5rem);
+          padding-top: clamp(7rem, 13vw, 9.5rem);
+          padding-bottom: clamp(3rem, 6vw, 4.5rem);
           padding-inline: clamp(1.25rem, 6vw, 4rem);
           overflow: hidden;
         }
@@ -135,60 +206,46 @@ export default function Hero() {
           max-width: 1200px;
           margin: 0 auto;
           display: grid;
-          grid-template-columns: 1.05fr 1fr;
-          gap: clamp(2.5rem, 5vw, 5rem);
+          grid-template-columns: 1.1fr 0.9fr;
+          gap: clamp(3rem, 6vw, 6rem);
           align-items: center;
         }
 
-        /* Entrance: a single soft rise, no looping motion. */
-        @keyframes hxRise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-        .hx-in { animation: hxRise 0.7s cubic-bezier(0.16, 1, 0.3, 1) both; }
+        @keyframes hxRise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+        @keyframes hxLine { from { transform: translateY(105%); } to { transform: none; } }
+        @keyframes hxStage { from { opacity: 0; transform: scale(0.97); } to { opacity: 1; transform: none; } }
+        @keyframes hxFill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+        @keyframes hxName { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+        .hx-in { animation: hxRise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both; }
+        .hx-mask { display: block; overflow: hidden; padding-bottom: 0.06em; }
+        .hx-line { display: block; animation: hxLine 1s cubic-bezier(0.22, 1, 0.36, 1) both; }
 
-        .hx-kicker {
-          display: inline-flex;
-          align-items: center;
-          gap: 10px;
-          font-family: var(--font-sans);
-          font-size: 15px;
-          font-weight: 500;
-          color: #1A2848;
-          margin-bottom: 26px;
-        }
-        .hx-dot {
-          width: 8px; height: 8px; border-radius: 50%;
-          background: #25D366;
-          box-shadow: 0 0 0 4px rgba(37, 211, 102, 0.15);
-        }
-
+        .hx-copy { display: flex; flex-direction: column; align-items: flex-start; }
         .hx-title {
-          font-family: var(--font-display);
-          font-size: clamp(2.7rem, 5.6vw, 4.6rem);
-          font-weight: 700;
-          line-height: 1.04;
-          letter-spacing: -0.02em;
-          color: #1C1C1A;
-          text-wrap: balance;
-          margin-bottom: 26px;
+          font-size: clamp(2.4rem, 4.5vw, 3.9rem);
+          font-weight: 600;
+          line-height: 1.02;
+          letter-spacing: -0.04em;
+          color: #16161A;
         }
-
+        .hx-accent { color: #F25C43; }
         .hx-lead {
-          font-family: var(--font-sans);
-          font-size: clamp(1.05rem, 1.6vw, 1.2rem);
-          line-height: 1.75;
-          color: #4E4E4B;
-          max-width: 500px;
-          margin-bottom: 36px;
+          margin-top: 24px;
+          font-size: clamp(1.1rem, 1.7vw, 1.3rem);
+          line-height: 1.55;
+          color: #55554F;
+          max-width: 30ch;
         }
 
-        .hx-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 40px; }
+        .hx-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 40px; }
         .hx-btn {
           display: inline-flex;
           align-items: center;
           justify-content: center;
           gap: 10px;
-          padding: 15px 26px;
-          border-radius: 999px;
-          font-family: var(--font-sans);
+          height: 54px;
+          padding: 0 26px;
+          border-radius: 10px;
           font-size: 16px;
           font-weight: 500;
           text-decoration: none;
@@ -196,115 +253,149 @@ export default function Hero() {
         }
         .hx-btn:hover { transform: translateY(-1px); }
         .hx-btn:focus-visible { outline: 2px solid #1A2848; outline-offset: 3px; }
-        .hx-btn-wa { background: #25D366; color: #fff; box-shadow: 0 8px 22px -8px rgba(37, 211, 102, 0.7); }
-        .hx-btn-wa:hover { background: #1FB859; }
-        .hx-btn-ghost { color: #1A2848; border: 1px solid #CFCBC2; }
-        .hx-btn-ghost:hover { border-color: #1A2848; }
+        .hx-btn-primary { background: #16161A; color: #fff; }
+        .hx-btn-primary:hover { background: #1A2848; }
+        .hx-btn-ghost { color: #16161A; border: 1px solid #CFCBC2; }
+        .hx-btn-ghost:hover { border-color: #16161A; }
 
-        .hx-proof {
-          display: flex;
-          flex-wrap: wrap;
+        .hx-proof { list-style: none; margin-top: 56px; display: flex; gap: clamp(28px, 4vw, 48px); }
+        .hx-proof li, .hx-rating {
+          display: grid;
+          grid-template-columns: auto auto;
           align-items: center;
-          gap: 10px 18px;
-          padding-top: 26px;
-          border-top: 1px solid #E5E3DD;
-          font-family: var(--font-sans);
-          font-size: 15px;
-          color: #1C1C1A;
+          column-gap: 8px;
+          row-gap: 4px;
+          color: inherit;
+          text-decoration: none;
         }
-        .hx-proof strong { font-weight: 600; }
-        .hx-muted { color: #6B6B68; }
-        .hx-sep { width: 1px; height: 18px; background: #DAD7CF; }
-        .hx-rating {
-          display: inline-flex; align-items: center; gap: 8px;
-          color: inherit; text-decoration: none;
+        .hx-fig {
+          font-stretch: 112%;
+          font-size: 28px;
+          font-weight: 600;
+          letter-spacing: -0.03em;
+          line-height: 1;
+          color: #16161A;
         }
-        .hx-rating:hover .hx-muted { color: #1A2848; text-decoration: underline; text-underline-offset: 3px; }
+        .hx-cap { grid-column: 1 / -1; display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: #6B6B68; }
+        .hx-rating:hover .hx-cap { color: #16161A; }
         .hx-stars { display: inline-flex; gap: 1px; }
 
-        /* ── Visual ── */
-        .hx-visual { position: relative; }
+        /* ── Showcase ── */
+        .hx-visual { display: flex; flex-direction: column; }
         .hx-stage {
           position: relative;
-          height: 560px;
+          height: 540px;
           border-radius: 28px;
-          background: #EFECE4;
+          background: #EDEAE2;
           overflow: hidden;
+          animation: hxStage 1s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
         }
         .hx-phone {
           position: absolute;
-          bottom: -40px;
+          left: 50%;
+          top: 56px;
+          width: 250px;
           margin: 0;
           padding: 7px;
           background: #14171F;
           border-radius: 36px;
           box-shadow: 0 24px 50px -18px rgba(26, 40, 72, 0.45);
+          transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.7s ease, filter 0.7s ease;
+          will-change: transform;
         }
         .hx-phone img { display: block; width: 100%; height: auto; border-radius: 29px; }
-        .hx-phone-front { width: 252px; left: 50%; transform: translateX(-50%); bottom: -70px; z-index: 3; }
-        .hx-phone-left { width: 210px; left: 6%; bottom: -10px; transform: rotate(-6deg); z-index: 1; }
-        .hx-phone-right { width: 210px; right: 6%; bottom: -10px; transform: rotate(6deg); z-index: 2; }
+        .hx-phone.is-front { transform: translateX(-50%); z-index: 3; opacity: 1; }
+        .hx-phone.is-left { transform: translateX(-122%) translateY(48px) rotate(-6deg) scale(0.82); z-index: 2; opacity: 1; filter: saturate(0.9); }
+        .hx-phone.is-right { transform: translateX(22%) translateY(48px) rotate(6deg) scale(0.82); z-index: 2; opacity: 1; filter: saturate(0.9); }
+        .hx-phone.is-hidden { transform: translateX(-50%) translateY(70px) scale(0.7); z-index: 1; opacity: 0; }
 
-        .hx-quote {
-          position: absolute;
-          left: -32px;
-          bottom: -36px;
-          z-index: 4;
-          width: 300px;
-          margin: 0;
-          padding: 18px 20px;
-          background: #fff;
-          border: 1px solid #E5E3DD;
-          border-radius: 16px;
-          box-shadow: 0 18px 40px -20px rgba(26, 40, 72, 0.35);
+        .hx-now {
+          margin-top: 18px;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 16px;
         }
-        .hx-quote blockquote {
-          margin: 10px 0 14px;
-          font-family: var(--font-display);
+        .hx-now-text { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; min-height: 24px; }
+        .hx-now-text strong {
+          font-stretch: 112%;
           font-size: 16px;
-          line-height: 1.45;
-          color: #1C1C1A;
+          font-weight: 600;
+          letter-spacing: -0.01em;
+          color: #16161A;
+          animation: hxName 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
         }
-        .hx-quote figcaption { display: grid; gap: 2px; font-family: var(--font-sans); font-size: 13.5px; }
-        .hx-quote figcaption strong { font-weight: 600; color: #1A2848; }
-        .hx-quote figcaption span { color: #6B6B68; }
+        .hx-now-text span { font-size: 14px; color: #6B6B68; }
 
-        .hx-caption {
-          display: flex; width: fit-content; margin-left: auto;
-          align-items: center; gap: 8px;
-          margin-top: 54px;
-          font-family: var(--font-sans);
-          font-size: 14px;
+        .hx-ticks { display: flex; gap: 6px; flex-shrink: 0; }
+        .hx-tick {
+          position: relative;
+          width: 22px;
+          height: 16px;
+          padding: 0;
+          border: none;
+          background: none;
+          cursor: pointer;
+        }
+        .hx-tick::before {
+          content: "";
+          position: absolute;
+          left: 0; right: 0; top: 50%;
+          height: 2px;
+          margin-top: -1px;
+          background: #D3CFC6;
+        }
+        .hx-tick.is-on::before { background: #16161A; }
+        .hx-tick-fill {
+          position: absolute;
+          left: 0; right: 0; top: 50%;
+          height: 2px;
+          margin-top: -1px;
+          background: #F25C43;
+          transform-origin: left;
+          animation: hxFill ${AUTOPLAY_MS}ms linear both;
+        }
+        .hx-tick:hover::before { background: #8A8783; }
+        .hx-tick:focus-visible { outline: 2px solid #1A2848; outline-offset: 2px; border-radius: 2px; }
+
+        /* ── Trusted by ── */
+        .hx-trusted {
+          max-width: 1200px;
+          margin: clamp(3.5rem, 7vw, 5.5rem) auto 0;
+          padding-top: 24px;
+          border-top: 1px solid #E5E3DD;
+          display: flex;
+          align-items: baseline;
+          gap: 12px 32px;
+        }
+        .hx-trusted-label { flex-shrink: 0; font-size: 14px; color: #8A8783; }
+        .hx-trusted ul { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 28px; }
+        .hx-trusted li {
+          font-stretch: 112%;
+          font-size: 16px;
+          font-weight: 600;
+          letter-spacing: -0.01em;
           color: #6B6B68;
-          text-decoration: none;
-        }
-        .hx-caption:hover { color: #1A2848; }
-
-        @media (max-width: 1080px) {
-          .hx-quote { left: -16px; width: 270px; }
         }
 
-        @media (max-width: 860px) {
-          .hx-grid { grid-template-columns: 1fr; }
-          .hx-stage { height: min(112vw, 480px); }
-          .hx-phone-front { width: min(48vw, 230px); bottom: -50px; }
-          .hx-phone-left, .hx-phone-right { width: min(38vw, 180px); }
-          .hx-phone-left { left: 2%; }
-          .hx-phone-right { right: 2%; }
-          .hx-quote { position: relative; left: auto; top: auto; width: auto; margin-top: -48px; margin-inline: 16px; }
-          .hx-caption { margin-top: 16px; margin-left: 0; }
-          .hx-quote { bottom: auto; }
+        @media (max-width: 900px) {
+          .hx-grid { grid-template-columns: 1fr; gap: 56px; }
+          .hx-stage { height: min(108vw, 470px); }
+          .hx-phone { width: min(46vw, 230px); top: 40px; }
+          .hx-trusted { flex-direction: column; gap: 10px; }
         }
-
         @media (max-width: 520px) {
+          .hx-actions { width: 100%; }
           .hx-actions .hx-btn { flex: 1 1 100%; }
-          .hx-sep { display: none; }
-          .hx-proof { gap: 8px 16px; }
+          .hx-proof { margin-top: 44px; }
+          .hx-fig { font-size: 24px; }
+          .hx-now { flex-direction: column; align-items: flex-start; }
+          .hx-trusted ul { gap: 6px 18px; }
+          .hx-trusted li { font-size: 15px; }
         }
-
         @media (prefers-reduced-motion: reduce) {
-          .hx-in { animation: none; }
-          .hx-btn { transition: none; }
+          .hx-in, .hx-line, .hx-stage, .hx-now-text strong { animation: none; }
+          .hx-phone, .hx-btn { transition: none; }
         }
       `}</style>
     </section>

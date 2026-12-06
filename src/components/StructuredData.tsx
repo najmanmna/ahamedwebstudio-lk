@@ -26,10 +26,9 @@ const jsonLd = {
   image: "https://www.ahamedwebstudio.lk/og-image.jpg",
   logo: "https://www.ahamedwebstudio.lk/logo.png",
   description:
-    "Fast, professional websites for Sri Lankan businesses — e-commerce stores, portfolios, and business sites, built in Colombo.",
+    "Design and development studio in Colombo. Online stores, business websites and digital platforms, planned and engineered to grow your business, for clients in Sri Lanka and abroad.",
   telephone: "+94717411188",
-  email: "hello@ahamedwebstudio.com",
-  priceRange: "LKR 30,000–LKR 120,000",
+  email: "najmanmna@gmail.com",
   founder: {
     "@type": "Person",
     name: "Ahamed Najman",
@@ -39,10 +38,10 @@ const jsonLd = {
     addressLocality: "Colombo",
     addressCountry: "LK",
   },
-  areaServed: {
-    "@type": "Country",
-    name: "Sri Lanka",
-  },
+  areaServed: [
+    { "@type": "Country", name: "Sri Lanka" },
+    { "@type": "Place", name: "Worldwide" },
+  ],
   aggregateRating: {
     "@type": "AggregateRating",
     ratingValue: "5.0",

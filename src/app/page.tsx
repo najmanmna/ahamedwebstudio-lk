@@ -1,10 +1,11 @@
 import React from 'react';
 
 import Hero from "@/components/Hero";
-import OnlineStorePromoBanner from '@/components/OnlineStorePromoBanner';
+import FeaturedCase from '@/components/FeaturedCase';
 import Work from '@/components/Work';
+import Services from '@/components/Services';
 import PrayerStopFeature from '@/components/PrayerStopFeature';
-import HowItWorks from '@/components/Howitworks';
+import Approach from '@/components/Approach';
 import About from '@/components/About';
 import GoogleReviews from '@/components/GoogleReviews';
 import CTA from '@/components/Cta';
@@ -16,10 +17,11 @@ export default function Page() {
     <div>
       <Navbar />
       <Hero />
-      <OnlineStorePromoBanner />
+      <FeaturedCase />
       <Work />
+      <Services />
       <PrayerStopFeature />
-      <HowItWorks />
+      <Approach />
       <About />
       <GoogleReviews />
       <CTA />

@@ -308,25 +308,10 @@
 }
 
 .heroBadge {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 14px 6px 12px;
-  border-radius: 999px;
-  background: var(--white);
-  border: 1px solid var(--line);
-  font-size: 0.85rem;
+  font-size: 0.95rem;
   font-weight: 600;
-  color: var(--text);
-  margin-bottom: 24px;
-}
-
-.liveDot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #34c27a;
-  box-shadow: 0 0 0 3px rgba(52, 194, 122, 0.2);
+  color: var(--green);
+  margin-bottom: 20px;
 }
 
 .heroLead {
