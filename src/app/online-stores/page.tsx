@@ -20,16 +20,18 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: "website",
+    locale: "en_LK",
+    siteName: "Ahamed Web Studio",
     url: "https://www.ahamedwebstudio.lk/online-stores",
     title: "Online stores that grow with your business",
     description:
       "Custom online stores planned around how you sell, from WhatsApp ordering to full e-commerce. Fully custom design and Sanity CMS.",
     images: [
       {
-        url: "/og-image.jpg",
+        url: "/og-online-stores.jpg",
         width: 1200,
         height: 630,
-        alt: "Ahamed Web Studio: Professional Websites for Sri Lankan Businesses",
+        alt: "Online stores that grow with your business. Elda store shown on desktop and phone.",
       },
     ],
   },
@@ -38,7 +40,7 @@ export const metadata: Metadata = {
     title: "Online stores that grow with your business",
     description:
       "Custom online stores planned around how you sell, from WhatsApp ordering to full e-commerce. Fully custom design and Sanity CMS.",
-    images: ["/og-image.jpg"],
+    images: ["/og-online-stores.jpg"],
   },
 };
 

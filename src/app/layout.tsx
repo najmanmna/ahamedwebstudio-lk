@@ -37,7 +37,12 @@ export const metadata: Metadata = {
     "ahamed web studio",
     "web development company sri lanka",
     "white label web development",
+    "ecommerce website development sri lanka",
+    "web design company colombo",
+    "custom web application development",
   ],
+  applicationName: "Ahamed Web Studio",
+  category: "technology",
   authors: [{ name: "Ahamed Najman", url: "https://www.ahamedwebstudio.lk" }],
   creator: "Ahamed Web Studio",
   icons: {
@@ -56,24 +61,24 @@ export const metadata: Metadata = {
     locale: "en_LK",
     url: "https://www.ahamedwebstudio.lk",
     siteName: "Ahamed Web Studio",
-    title: "Ahamed Web Studio | Web Design & Development Studio in Sri Lanka",
+    title: "Ahamed Web Studio | Websites that grow businesses",
     description:
       "Websites and platforms, engineered to grow your business. Online stores, business websites and custom platforms, from Colombo to clients worldwide.",
     images: [
       {
-        url: "/og-image.jpg",
+        url: "/og-home.jpg",
         width: 1200,
         height: 630,
-        alt: "Ahamed Web Studio: web design and development studio",
+        alt: "Ahamed Web Studio: we build websites that grow businesses. Elvyn Store shown on desktop and phone.",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Ahamed Web Studio | Web Design & Development Studio in Sri Lanka",
+    title: "Ahamed Web Studio | Websites that grow businesses",
     description:
       "Websites and platforms, engineered to grow your business. From Colombo to clients worldwide.",
-    images: ["/og-image.jpg"],
+    images: ["/og-home.jpg"],
   },
   robots: {
     index: true,

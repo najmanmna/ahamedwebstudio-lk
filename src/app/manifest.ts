@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "Ahamed Web Studio",
     short_name: "Ahamed Web Studio",
     description:
-      "Fast, professional websites for Sri Lankan businesses. Based in Colombo.",
+      "Websites, online stores and custom platforms, engineered to grow your business. Colombo, working worldwide.",
     start_url: "/",
     display: "standalone",
     background_color: "#FAF9F6",
