@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import s from "./prayerstop.module.css";
-import { NAV_LINKS } from "./data";
+import { NAV_LINKS, PLAY_STORE_URL } from "./data";
 import { PsAppIcon } from "./PsLogo";
 import { PlayIcon } from "./icons";
 
@@ -43,7 +43,13 @@ export default function PsNav() {
         </nav>
 
         <div className={s.navActions}>
-          <a href="#download" className={`${s.btn} ${s.btnPrimary} ${s.btnSm}`} onClick={close}>
+          <a
+            href={PLAY_STORE_URL}
+            target="_blank"
+            rel="noopener"
+            className={`${s.btn} ${s.btnPrimary} ${s.btnSm}`}
+            onClick={close}
+          >
             <PlayIcon size={15} />
             Get the app
           </a>
