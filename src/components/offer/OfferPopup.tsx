@@ -128,7 +128,7 @@ export default function OfferPopup() {
           type="button"
           onClick={dismiss}
           aria-label="Close offer"
-          className="absolute right-3 top-3 grid size-10 cursor-pointer place-items-center rounded-full text-[#8A8783] transition-colors hover:bg-black/5 hover:text-[#16161A] focus-visible:outline-2 focus-visible:outline-coral"
+          className="absolute right-3 top-3 z-10 grid size-10 cursor-pointer place-items-center rounded-full text-[#8A8783] transition-colors hover:bg-black/5 hover:text-[#16161A] focus-visible:outline-2 focus-visible:outline-coral"
         >
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
             <path d="M6 6l12 12M18 6 6 18" />

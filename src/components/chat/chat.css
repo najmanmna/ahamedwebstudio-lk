@@ -1,0 +1,550 @@
+/* ── Studio chat ──────────────────────────────────────────────────────────────
+   One fixed box. Closed, a clip-path cuts it down to the "Ask the studio" pill
+   in the corner; open, the clip grows to the full panel, so the pill itself
+   becomes the panel. Brand palette only: cream, ink, coral, charcoal. */
+
+.sc {
+  --lw: 204px;            /* launcher width */
+  --lh: 54px;             /* launcher height */
+  --pad: 0px;             /* gap between box edge and launcher (phones use 16px) */
+  --ink: #1C1C1A;
+  --muted: #5B5B57;
+  --line: #E5E3DD;
+  --cream: #FAF9F6;
+  --cream-2: #F2F0EB;
+  --coral: #F25C43;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 990; /* under the offer popup (1000) */
+  width: min(400px, calc(100vw - 40px));
+  height: min(640px, calc(100dvh - 40px));
+  pointer-events: none;
+  filter: drop-shadow(0 18px 40px rgba(20, 21, 25, 0.16)) drop-shadow(0 2px 6px rgba(20, 21, 25, 0.08));
+  font-family: var(--font-sans);
+  color: var(--ink);
+  animation: sc-arrive 0.7s var(--ease) 1.2s both;
+}
+
+@keyframes sc-arrive {
+  from { opacity: 0; transform: translateY(16px); }
+}
+
+.sc-shell {
+  position: absolute;
+  inset: 0;
+  pointer-events: auto;
+  background: var(--cream);
+  clip-path: inset(calc(100% - var(--pad) - var(--lh)) var(--pad) var(--pad) calc(100% - var(--pad) - var(--lw)) round 27px);
+  transition: clip-path 0.55s var(--ease), transform 0.4s var(--ease);
+}
+.sc[data-open] .sc-shell {
+  clip-path: inset(0 round 20px);
+  transition: clip-path 0.65s var(--ease), transform 0.4s var(--ease);
+}
+.sc[data-dragging] .sc-shell { transition: none; }
+
+/* ── Launcher ── */
+.sc-launcher {
+  position: absolute;
+  right: var(--pad);
+  bottom: var(--pad);
+  z-index: 2;
+  width: var(--lw);
+  height: var(--lh);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 0 0 8px;
+  border: 0;
+  border-radius: 27px;
+  background: var(--ink);
+  color: #fff;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  cursor: pointer;
+  transition: opacity 0.25s ease 0.3s, background-color 0.2s ease;
+}
+.sc-launcher:hover { background: #000; }
+.sc-launcher:focus-visible { outline: 2px solid var(--coral); outline-offset: -4px; }
+
+/* Cream disc with the speech bubble; nudges now and then while unread */
+.sc-launch-icon {
+  position: relative;
+  flex: none;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--cream);
+  color: var(--ink);
+  transition: transform 0.3s var(--ease);
+}
+.sc-launch-icon svg { animation: sc-nudge 9s ease-in-out 2.4s infinite; transform-origin: 50% 80%; }
+.sc-launcher:hover .sc-launch-icon { transform: scale(1.06); }
+@keyframes sc-nudge {
+  0%, 8%, 100% { transform: rotate(0); }
+  1.5% { transform: rotate(-12deg); }
+  3% { transform: rotate(10deg); }
+  4.5% { transform: rotate(-6deg); }
+  6% { transform: rotate(3deg); }
+}
+
+/* The "1": coral badge that pops in, ringed in ink so it reads against the disc */
+.sc-badge {
+  position: absolute;
+  top: -5px;
+  right: -6px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: var(--coral);
+  box-shadow: 0 0 0 2.5px var(--ink);
+  color: #fff;
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  animation: sc-badge 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 2s both;
+}
+.sc-launcher:hover .sc-badge { box-shadow: 0 0 0 2.5px #000; }
+@keyframes sc-badge {
+  from { transform: scale(0); }
+}
+.sc-launch-text { white-space: nowrap; }
+.sc-badge--out { display: none; }
+.sc-backdrop { display: none; }
+
+/* ── Message preview above the launcher ── */
+.sc-teaser {
+  position: absolute;
+  right: var(--pad);
+  bottom: calc(var(--pad) + var(--lh) + 14px);
+  z-index: 3;
+  width: min(272px, calc(100vw - 40px));
+  pointer-events: auto;
+  transform-origin: 85% 100%;
+  animation: sc-teaser 0.6s var(--ease) 3.2s both;
+}
+@keyframes sc-teaser {
+  from { opacity: 0; transform: translateY(12px) scale(0.92); }
+}
+.sc-teaser-body {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 14px 36px 15px 16px;
+  border: 1px solid var(--line);
+  border-radius: 18px 18px 4px 18px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 12px 32px rgba(20, 21, 25, 0.12);
+  transition: border-color 0.2s ease, transform 0.25s var(--ease);
+}
+.sc-teaser-body:hover { border-color: var(--ink); transform: translateY(-2px); }
+.sc-teaser-body:focus-visible { outline: 2px solid var(--coral); outline-offset: 2px; }
+.sc-teaser-from { font-size: 12.5px; font-weight: 600; color: var(--muted); }
+.sc-teaser-text { font-size: 14.5px; line-height: 1.45; }
+.sc-teaser-close {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+.sc-teaser-close svg { width: 14px; height: 14px; }
+.sc-teaser-close:hover { background: var(--cream-2); color: var(--ink); }
+.sc-teaser-close:focus-visible { outline: 2px solid var(--coral); outline-offset: 1px; }
+
+.sc[data-open] .sc-launcher { opacity: 0; transition: opacity 0.15s ease; }
+
+/* "Online" dot with a slow ring */
+.sc-live {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--coral);
+  flex: none;
+}
+.sc-live::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1.5px solid var(--coral);
+  opacity: 0;
+  animation: sc-ring 2.4s ease-out infinite;
+}
+.sc-live--sm { width: 6px; height: 6px; }
+.sc-live--sm::after { display: none; }
+@keyframes sc-ring {
+  0% { transform: scale(0.6); opacity: 0.7; }
+  100% { transform: scale(1.8); opacity: 0; }
+}
+
+/* ── Panel ── */
+.sc-panel {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.sc[data-open] .sc-panel { opacity: 1; transition: opacity 0.3s ease 0.12s; }
+
+.sc-head {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 14px 14px 22px;
+  border-bottom: 1px solid var(--line);
+  touch-action: none;
+}
+.sc-grip { display: none; }
+.sc-id { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
+.sc-title {
+  font-size: 17px;
+  font-weight: 600;
+  font-stretch: 118%;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+.sc-sub {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.sc-actions { display: flex; align-items: center; gap: 4px; }
+
+.sc-icon-btn,
+.sc-text-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+  border-radius: 999px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.sc-icon-btn { width: 38px; height: 38px; }
+.sc-text-btn { height: 32px; padding: 0 12px; font-size: 13px; color: var(--muted); }
+.sc-icon-btn:hover,
+.sc-text-btn:hover { background: var(--cream-2); color: var(--ink); }
+.sc-icon-btn--wa:hover { color: #1DA851; }
+.sc-text-btn:disabled { opacity: 0.4; cursor: default; }
+.sc-icon-btn:focus-visible,
+.sc-text-btn:focus-visible,
+.sc-starters button:focus-visible,
+.sc-handoff:focus-visible,
+.sc-send:focus-visible { outline: 2px solid var(--coral); outline-offset: 2px; }
+
+.sc-scroll {
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 26px 22px 18px;
+  scrollbar-width: thin;
+}
+
+/* ── Intro ── */
+.sc-hello {
+  font-size: 34px;
+  line-height: 1.02;
+  font-weight: 600;
+  font-stretch: 118%;
+  letter-spacing: -0.035em;
+  margin-bottom: 12px;
+}
+.sc-lead {
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--muted);
+  max-width: 30ch;
+  margin-bottom: 24px;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.6s var(--ease) 0.38s, transform 0.6s var(--ease) 0.38s;
+}
+.sc-intro .m-line { transition-duration: 0.8s; }
+.sc[data-open] .sc-intro .m-line { transform: none; }
+.sc[data-open] .sc-lead { opacity: 1; transform: none; }
+
+.sc-starters { list-style: none; display: grid; gap: 8px; }
+.sc-starters li {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.5s var(--ease), transform 0.5s var(--ease);
+  transition-delay: calc(0.48s + var(--i) * 0.07s);
+}
+.sc[data-open] .sc-starters li { opacity: 1; transform: none; }
+.sc-starters button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-size: 15px;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.2s ease, transform 0.25s var(--ease);
+}
+.sc-starters button svg { flex: none; color: var(--muted); transition: transform 0.25s var(--ease), color 0.2s ease; }
+.sc-starters button:hover { border-color: var(--ink); }
+.sc-starters button:hover svg { color: var(--coral); transform: translateX(3px); }
+
+/* ── Messages ── */
+.sc-log { list-style: none; display: flex; flex-direction: column; gap: 18px; }
+.sc-msg {
+  font-size: 15.5px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  animation: sc-in 0.45s var(--ease) both;
+}
+@keyframes sc-in {
+  from { opacity: 0; transform: translateY(10px); }
+}
+.sc-msg--user {
+  align-self: flex-end;
+  max-width: 85%;
+  padding: 11px 16px;
+  border-radius: 18px 18px 4px 18px;
+  background: var(--ink);
+  color: #fff;
+  white-space: pre-wrap;
+}
+.sc-msg--assistant {
+  align-self: flex-start;
+  max-width: 94%;
+  padding-left: 14px;
+  border-left: 2px solid var(--coral);
+}
+.sc-msg--assistant a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--coral);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+.sc-msg--assistant a:hover { color: var(--coral); }
+.sc-msg--note { color: var(--muted); border-left-color: var(--line); }
+
+/* Streamed words settle in one by one */
+.sc-w { animation: sc-word 0.4s ease-out both; }
+@keyframes sc-word {
+  from { opacity: 0; filter: blur(3px); }
+}
+
+/* Thinking: a pen stroke that keeps writing */
+.sc-thinking { color: var(--coral); padding-left: 14px; animation: sc-in 0.3s ease both; }
+.sc-pen path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: sc-write 1.4s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+@keyframes sc-write {
+  0% { stroke-dashoffset: 1; }
+  55% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: -1; }
+}
+
+/* ── WhatsApp handoff card ── */
+.sc-handoff {
+  margin-top: 18px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px 12px 12px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #fff;
+  color: var(--ink);
+  text-decoration: none;
+  animation: sc-rise 0.55s var(--ease) 0.15s both;
+  transition: border-color 0.2s ease;
+}
+@keyframes sc-rise {
+  from { opacity: 0; transform: translateY(16px) scale(0.98); }
+}
+.sc-handoff:hover { border-color: var(--ink); }
+.sc-handoff > svg { flex: none; color: var(--muted); transition: transform 0.25s var(--ease), color 0.2s ease; }
+.sc-handoff:hover > svg { transform: translateX(3px); color: var(--ink); }
+.sc-handoff-tile {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: #25D366;
+  color: #fff;
+}
+.sc-handoff-text { display: flex; flex-direction: column; gap: 1px; flex: 1; min-width: 0; }
+.sc-handoff-text strong { font-size: 15px; font-weight: 600; line-height: 1.3; }
+.sc-handoff-text span { font-size: 13px; color: var(--muted); }
+
+/* ── Input ── */
+.sc-form { padding: 10px 14px 12px; border-top: 1px solid var(--line); background: var(--cream); }
+.sc-field {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  padding: 6px 6px 6px 16px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: #fff;
+  transition: border-color 0.2s ease;
+}
+.sc-field:focus-within { border-color: var(--ink); }
+.sc-field textarea {
+  flex: 1;
+  min-height: 34px;
+  max-height: 120px;
+  padding: 7px 0;
+  border: 0;
+  outline: 0;
+  resize: none;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px; /* 16px stops iOS zooming in */
+  line-height: 1.35;
+  field-sizing: content;
+}
+.sc-field textarea::placeholder { color: #9A9893; }
+.sc-send {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: var(--coral);
+  color: #fff;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.25s var(--ease), opacity 0.2s ease;
+}
+.sc-send:hover:not(:disabled) { background: #D94E37; transform: translateY(-1px); }
+.sc-send:disabled { opacity: 0.35; cursor: default; }
+.sc-limit { padding: 10px 4px; font-size: 14px; color: var(--muted); }
+.sc-fine { margin-top: 8px; font-size: 12px; color: #8A8883; text-align: center; }
+
+/* ── Phones: a full-height sheet ── */
+@media (max-width: 640px) {
+  /* Phones: a quiet round button. No message card, no wiggle, no bounce;
+     the "1" just sits there. Arrives late so it doesn't compete with the page. */
+  .sc {
+    --pad: 14px;
+    --lw: 56px;
+    --lh: 56px;
+    animation-delay: 2.5s;
+    inset: 0;
+    width: auto;
+    height: auto;
+  }
+  .sc[data-open] { filter: none; }
+  .sc-launcher { justify-content: center; padding: 0; gap: 0; }
+  .sc-launch-icon { width: 56px; height: 56px; background: transparent; color: #fff; }
+  .sc-launch-icon svg { width: 25px; height: 25px; animation: none; }
+  .sc-launch-icon .sc-badge { display: none; }
+  .sc-launch-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  /* The "1" over the button's top-right edge: one soft pop when it arrives, then still */
+  .sc-badge--out {
+    display: grid;
+    top: auto;
+    right: calc(var(--pad) - 5px);
+    bottom: calc(var(--pad) + var(--lh) - 17px);
+    z-index: 4;
+    min-width: 22px;
+    height: 22px;
+    border-radius: 11px;
+    font-size: 12px;
+    box-shadow: 0 0 0 2.5px var(--cream), 0 3px 8px rgba(20, 21, 25, 0.25);
+    pointer-events: none;
+    animation: sc-badge 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 3.2s both;
+  }
+  .sc-teaser { display: none; }
+  /* The sheet covers the bottom 75%; the page stays visible, dimmed, above it */
+  .sc[data-open] .sc-shell { clip-path: inset(25% 0 0 0 round 22px 22px 0 0); }
+  .sc-panel { top: 25%; }
+  .sc-backdrop {
+    display: block;
+    position: absolute;
+    inset: 0;
+    background: rgba(20, 21, 25, 0.4);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+  .sc[data-open] .sc-backdrop { opacity: 1; pointer-events: auto; }
+  .sc-head { padding-top: 24px; }
+  .sc-grip {
+    display: block;
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    width: 40px;
+    height: 4px;
+    margin-left: -20px;
+    border-radius: 2px;
+    background: var(--line);
+  }
+  .sc-hello { font-size: 32px; }
+  .sc-scroll { padding-top: 20px; }
+  .sc-lead { margin-bottom: 18px; }
+  .sc-starters button { padding: 11px 14px; }
+  .sc-form { padding-bottom: max(12px, env(safe-area-inset-bottom)); }
+}
+
+/* Calm version for reduced motion: no morph, no word fades, no ring. */
+@media (prefers-reduced-motion: reduce) {
+  .sc,
+  .sc-msg,
+  .sc-w,
+  .sc-handoff,
+  .sc-thinking,
+  .sc-live::after,
+  .sc-launch-icon svg,
+  .sc-badge,
+  .sc-teaser { animation: none !important; }
+  .sc-shell,
+  .sc[data-open] .sc-shell { transition: opacity 0.2s ease; }
+  .sc-intro .m-line,
+  .sc-lead,
+  .sc-starters li { transition: none !important; opacity: 1 !important; transform: none !important; }
+  .sc-pen path { animation: none; stroke-dashoffset: 0; }
+}

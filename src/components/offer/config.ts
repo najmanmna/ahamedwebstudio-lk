@@ -35,19 +35,3 @@ export const STORES = [
   { name: "The Balanced Pantry", href: "https://thebalancedpantry.lk", domain: "thebalancedpantry.lk", image: "/offer/the-balanced-pantry.jpg" },
   { name: "Ambrins Fabrics", href: "https://ambrinsfabrics.lk", domain: "ambrinsfabrics.lk", image: "/offer/ambrins-fabrics.jpg" },
 ];
-
-// TODO before going live: replace the bracketed figures.
-export const FAQS = [
-  {
-    q: "What happens to domain and hosting after the first year?",
-    a: "The first year of domain and hosting is included free. After that, renewal is approximately LKR [X],000/year depending on your plan. We'll remind you before it's due, and you're never locked in.",
-  },
-  {
-    q: "What happens after the 3 months of free support ends?",
-    a: "Your site keeps running exactly as built. A custom site doesn't break on its own. After 3 months, small fixes or content changes can be handled on a pay-as-you-go basis, or you can opt into an ongoing monthly maintenance plan if you'd like us on standby.",
-  },
-  {
-    q: "Do I have to pay for maintenance?",
-    a: "No, it's optional. Most clients don't need it day-to-day. If you'd like us actively monitoring uptime/security and handling regular content updates, our maintenance retainer is LKR [4],000–[8],000/month depending on scope.",
-  },
-];

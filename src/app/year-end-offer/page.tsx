@@ -4,10 +4,9 @@ import Image from "next/image";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Countdown from "@/components/offer/Countdown";
-import FaqAccordion from "@/components/offer/FaqAccordion";
 import { WhatsAppIcon } from "@/components/prayerstop/icons";
 import {
-  CTA_LABEL, FAQS, HEADLINE_1, HEADLINE_2, INCLUDED, OFFER_PATH, OFFER_WA_LINK,
+  CTA_LABEL, HEADLINE_1, HEADLINE_2, INCLUDED, OFFER_PATH, OFFER_WA_LINK,
   PRICE_NOW, PRICE_SAVE, PRICE_WAS, SCARCITY, STORES, SUBHEAD,
 } from "@/components/offer/config";
 
@@ -287,19 +286,7 @@ export default function YearEndOfferPage() {
           </div>
         </section>
 
-        {/* ── 4. FAQ ── */}
-        <section aria-labelledby="yeo-faq" className="border-t border-border bg-[#F5F4F0] px-5 py-16 sm:px-10 sm:py-24">
-          <div className="mx-auto max-w-[1120px]">
-            <h2 id="yeo-faq" className="mb-8 text-[2.2rem] leading-none tracking-[-0.04em] text-[#16161A] sm:text-[3.4rem]">
-              Questions
-            </h2>
-            <div className="max-w-3xl">
-              <FaqAccordion items={FAQS} />
-            </div>
-          </div>
-        </section>
-
-        {/* ── 5. Final CTA ── */}
+        {/* ── 4. Final CTA ── */}
         <section aria-labelledby="yeo-final" className="bg-night px-5 py-20 text-white sm:px-10 sm:py-28">
           <div className="mx-auto max-w-[1120px]">
             <h2 id="yeo-final" className="max-w-3xl text-[2.2rem] leading-[1.04] tracking-[-0.04em] text-white sm:text-[3.4rem]">
