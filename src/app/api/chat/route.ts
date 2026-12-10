@@ -1,5 +1,6 @@
 import { buildSystemPrompt } from "@/lib/chat/knowledge";
 import { getProvider } from "@/lib/chat/provider";
+import { envValue } from "@/lib/chat/env";
 import { rateLimited, validateMessages } from "@/lib/chat/limits";
 
 export const runtime = "nodejs";
@@ -8,6 +9,33 @@ export const maxDuration = 30;
 
 const json = (status: number, error: string) =>
   Response.json({ error }, { status, headers: { "Cache-Control": "no-store" } });
+
+/**
+ * Setup check: which provider the server sees and whether a key is present.
+ * Add ?ping=1 to make one tiny test call and report only the outcome. Never returns the key.
+ */
+export async function GET(req: Request) {
+  const key = envValue("GEMINI_API_KEY");
+  const provider = getProvider();
+  const info: Record<string, unknown> = {
+    provider: provider?.name ?? null,
+    geminiKeySet: key.length > 0,
+    geminiKeyLength: key.length,
+  };
+  if (provider && new URL(req.url).searchParams.has("ping")) {
+    const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
+    if (rateLimited(ip)) return json(429, "Too many messages");
+    try {
+      let reply = "";
+      for await (const chunk of provider.stream({ system: "Reply with one word.", messages: [{ role: "user", content: "Say ok" }], signal: req.signal })) reply += chunk;
+      info.ping = reply.trim() ? "ok" : "empty reply";
+    } catch (err) {
+      // Error text from the provider only, e.g. "Gemini 403: ..."; it never contains the key.
+      info.ping = String(err instanceof Error ? err.message : err).slice(0, 300);
+    }
+  }
+  return Response.json(info, { headers: { "Cache-Control": "no-store" } });
+}
 
 export async function POST(req: Request) {
   const provider = getProvider();

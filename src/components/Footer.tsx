@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import StudioChat from "./chat/StudioChat";
 
 // The chat replaces the floating WhatsApp button. It's on in development; in
-// production it stays off until NEXT_PUBLIC_CHAT=on is set (with CHAT_PROVIDER).
+// production it stays off until NEXT_PUBLIC_CHAT=on is set (with GEMINI_API_KEY).
 const CHAT_ON = process.env.NODE_ENV !== "production" || process.env.NEXT_PUBLIC_CHAT === "on";
 
 export default function Footer() {

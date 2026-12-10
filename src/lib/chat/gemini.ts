@@ -3,13 +3,14 @@
 
 import { ApiError, GoogleGenAI, ThinkingLevel } from "@google/genai";
 import type { ChatProvider } from "./provider";
+import { envValue } from "./env";
 
 // Fastest, cheapest stable Flash-Lite. Thinking is kept at "minimal" for quick replies.
 const DEFAULT_MODEL = "gemini-3.5-flash-lite";
 
 let client: GoogleGenAI | null = null;
 function getClient() {
-  const apiKey = process.env.GEMINI_API_KEY;
+  const apiKey = envValue("GEMINI_API_KEY");
   if (!apiKey) throw new Error("GEMINI_API_KEY is not set");
   client ??= new GoogleGenAI({ apiKey });
   return client;
@@ -18,7 +19,7 @@ function getClient() {
 export const geminiProvider: ChatProvider = {
   name: "gemini",
   async *stream({ system, messages, signal }) {
-    const model = process.env.GEMINI_MODEL || DEFAULT_MODEL;
+    const model = envValue("GEMINI_MODEL") || DEFAULT_MODEL;
     try {
       const response = await getClient().models.generateContentStream({
         model,
