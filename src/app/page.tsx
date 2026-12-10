@@ -11,11 +11,14 @@ import GoogleReviews from '@/components/GoogleReviews';
 import CTA from '@/components/Cta';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
+import OfferBar from '@/components/offer/OfferBar';
+import OfferPopup from '@/components/offer/OfferPopup';
 
 export default function Page() {
   return (
-    <div>
-      <Navbar />
+    // --banner-h: the Year-End Offer bar adds 40px above the nav; Hero pads for it.
+    <div style={{ "--banner-h": "40px" } as React.CSSProperties}>
+      <Navbar banner={<OfferBar />} />
       <Hero />
       <FeaturedCase />
       <Work />
@@ -26,6 +29,7 @@ export default function Page() {
       <GoogleReviews />
       <CTA />
       <Footer />
+      <OfferPopup />
     </div>
   );
 }

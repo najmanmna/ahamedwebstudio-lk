@@ -197,7 +197,7 @@ export default function Hero() {
       <style>{`
         .hx {
           background: var(--color-cream);
-          padding-top: clamp(7rem, 13vw, 9.5rem);
+          padding-top: calc(clamp(7rem, 13vw, 9.5rem) + var(--banner-h, 0px));
           padding-bottom: clamp(3rem, 6vw, 4.5rem);
           padding-inline: clamp(1.25rem, 6vw, 4rem);
           overflow: hidden;

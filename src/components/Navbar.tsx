@@ -10,7 +10,12 @@ const NAV_LINKS = [
   { label: "About",    href: "/#about" },
 ];
 
-export default function Navbar() {
+type NavbarProps = {
+  /** Announcement bar shown above the nav; collapses once the page scrolls. */
+  banner?: React.ReactNode;
+};
+
+export default function Navbar({ banner }: NavbarProps = {}) {
   const pathname = usePathname();
   const isHome = pathname === "/";
   const [scrolled, setScrolled]       = useState(false);
@@ -103,6 +108,20 @@ export default function Navbar() {
         borderBottom: scrolled ? "1px solid #E5E3DD" : "1px solid transparent",
         transition: "background 0.35s ease, border-color 0.35s ease, backdrop-filter 0.35s ease",
       }}>
+        {banner && (
+          <div
+            className="nav-banner"
+            style={{
+              display: "grid",
+              gridTemplateRows: scrolled ? "0fr" : "1fr",
+              transition: "grid-template-rows 0.35s ease",
+            }}
+            aria-hidden={scrolled || undefined}
+            inert={scrolled || undefined}
+          >
+            <div style={{ overflow: "hidden" }}>{banner}</div>
+          </div>
+        )}
         <div style={{
           maxWidth: 1200,
           margin: "0 auto",
