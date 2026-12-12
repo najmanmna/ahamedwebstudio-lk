@@ -43,7 +43,7 @@ Clients rate the studio 5 stars on Google.
 
 CONTACT
 - WhatsApp: +94 71 741 1188 (fastest).
-- Email: najmanmna@gmail.com
+- Email: hello@ahamedwebstudio.lk
 - Based in Colombo, Sri Lanka (Sri Lanka time).
 `;
 

@@ -229,7 +229,7 @@ export default function CTA() {
               }}>+94 71 741 1188</span>
             </a>
             <a
-              href="mailto:najmanmna@gmail.com"
+              href="mailto:hello@ahamedwebstudio.lk"
               style={{
                 display: "flex", alignItems: "center", gap: 8,
                 textDecoration: "none",
@@ -245,7 +245,7 @@ export default function CTA() {
                 fontFamily: "var(--font-sans)",
                 fontSize: 14, letterSpacing: "0.01em",
                 color: "rgba(255,255,255,0.65)",
-              }}>najmanmna@gmail.com</span>
+              }}>hello@ahamedwebstudio.lk</span>
             </a>
           </div>
 

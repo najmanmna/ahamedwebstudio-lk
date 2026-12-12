@@ -184,7 +184,7 @@ export default function Footer() {
               </a>
 
               <a
-                href="mailto:najmanmna@gmail.com"
+                href="mailto:hello@ahamedwebstudio.lk"
                 style={{
                   display: "flex", alignItems: "center", gap: 9,
                   textDecoration: "none",
@@ -205,7 +205,7 @@ export default function Footer() {
                 </div>
                 <div>
                   <p style={{ fontFamily: "var(--font-sans)", fontSize: 13, letterSpacing: "0.01em", color: "rgba(255,255,255,0.45)", marginBottom: 1 }}>Email</p>
-                  <p style={{ fontFamily: "var(--font-sans)", fontSize: 14, color: "rgba(255,255,255,0.8)", fontWeight: 400 }}>najmanmna@gmail.com</p>
+                  <p style={{ fontFamily: "var(--font-sans)", fontSize: 14, color: "rgba(255,255,255,0.8)", fontWeight: 400 }}>hello@ahamedwebstudio.lk</p>
                 </div>
               </a>
             </div>

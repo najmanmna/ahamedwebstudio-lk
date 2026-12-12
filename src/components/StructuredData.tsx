@@ -67,7 +67,7 @@ const jsonLd = {
       description:
         "Design and development studio in Colombo. Online stores, business websites and custom platforms, planned and engineered to grow your business, for clients in Sri Lanka and abroad.",
       telephone: "+94717411188",
-      email: "najmanmna@gmail.com",
+      email: "hello@ahamedwebstudio.lk",
       founder: { "@id": `${SITE}/#founder` },
       address: {
         "@type": "PostalAddress",
